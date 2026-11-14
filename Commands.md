@@ -49,7 +49,7 @@ Your last 5 runs from Dreeve.
 
 [Since v3.0.0]
 
-The forecast for each place in [`WEATHER_LOCATIONS`](Configuration#training-places).
+The forecast for each place in [`WEATHER_LOCATIONS`](Configuration#training-places), with the hours it rains each day, then the weather of each session in the next 7 days on its exact slot [Since v3.1.0]. See [Weather Alerts](Weather-Alerts#hour-by-hour-forecast).
 
 ### /goals
 
@@ -121,13 +121,13 @@ Today's meals and nutrients, today's needs vs intake, and the average of the las
 
 [Since v3.0.0]
 
-Two or three running loops around today's session place, as maps and GPX files. Takes an optional place name and distance in km. E.g., `/routes travail 8`. See [Running Routes](Running-Routes).
+Two or three running loops around your next session's place, as maps and GPX files. Takes an optional place, distance in km and surface (`route`, `nature`, `mixte`). E.g., `/routes travail 8 nature`. See [Running Routes](Running-Routes).
 
 ### /newroute
 
 [Since v3.0.0]
 
-One loop you've never run. Same arguments as `/routes`. See [Running Routes](Running-Routes#never-run-loops).
+One loop you've never run. Same arguments as `/routes`; the place can be free text, e.g., `/newroute 10 route bois de vincennes`. [Since v3.1.0] A missing surface or distance is asked with buttons. See [Running Routes](Running-Routes#place-distance-and-surface).
 
 ### /meme
 

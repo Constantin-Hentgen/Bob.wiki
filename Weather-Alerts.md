@@ -27,6 +27,19 @@ The hourly forecast is read over the exact session slot.
 | 💨 Wind | peak gusts [Since v3.0.0] | [`WEATHER_ALERT_GUST_KMH`](Configuration#wind-threshold) |
 | 🧊 Ice | low temperature with snow, freezing rain or wet ground [Since v3.0.0] | [`WEATHER_ALERT_FREEZE_C`](Configuration#ice-threshold) |
 
+### Hour-by-hour forecast
+
+[Since v3.1.0]
+
+The coach and [`/weather`](Commands#weather) see the forecast hour by hour, not only daily totals. Each day lists the hours it rains, and each planned session gets its weather computed by the code on its exact slot and place:
+
+```text
+dim 15/11 : 🌧️ pluie, 6.0–13.8°C, pluie 3.33 mm (78 %) : 12h–14h (1.3 mm), 16h–18h (0.7 mm), vent 21.9 km/h
+🏃 Footing 8 km (dim 15/11 18:00–19:00, Travail) : sec (risque 35 %), ressenti 10°C, rafales 27 km/h
+```
+
+A session marked « sec » gets no rain during its slot, even on a rainy day, and the coach is told not to move it for the day's total. An hour counts as rainy from 0.1 mm.
+
 ### Alert message
 
 An alert shows the session, the hazards at its place and the conditions at your other places:

@@ -39,7 +39,7 @@ Wikibooks matches are approximate: the coach only uses a recipe when it fits, ot
 
 ### Routes
 
-Loops depend on the public brouter.de service and are built from a simple shape (place → two points → place), so some areas give few good options. "Never run" is judged on a grid of about 30 m from your Dreeve tracks. See [Running Routes](Running-Routes).
+Loops depend on the public brouter.de service and are built from a simple shape (place → two points → place), so some areas give few good options. Crossings are counted from what OpenStreetMap maps (pedestrian crossings, traffic lights), and "community-validated" means waymarked hiking routes in OpenStreetMap: no popularity data (such as heatmaps) is used, because none is open. "Never run" is judged on a grid of about 30 m from your Dreeve tracks. See [Running Routes](Running-Routes).
 
 ### Timeouts
 

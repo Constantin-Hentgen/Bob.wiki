@@ -48,7 +48,7 @@ Attribution: Anses. 2020. Table de composition nutritionnelle des aliments Ciqua
 
 ### BRouter and OpenStreetMap
 
-`/routes` builds loops with [BRouter](https://brouter.de) (hiking profile, which prefers paths and quiet streets) and draws the map with OpenStreetMap tiles. The start point (your home or work coordinates) and the loop waypoints are sent to BRouter. Map data © OpenStreetMap contributors (ODbL).
+`/routes` builds loops with [BRouter](https://brouter.de) (hiking profile, which prefers paths and quiet streets) and draws the map with OpenStreetMap tiles. The start point (your home or work coordinates) and the loop waypoints are sent to BRouter. A place given in free text is geocoded with [Nominatim](https://nominatim.openstreetmap.org) [Since v3.1.0]. Map data © OpenStreetMap contributors (ODbL).
 
 ### GIPHY
 

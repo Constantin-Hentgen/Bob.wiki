@@ -18,6 +18,7 @@ Running Coach is self-hosted and single-user. This page lists what stays on your
 | Your Dreeve instance | Read requests only | Every reply, new-run checks |
 | Open-Meteo | Coordinates of your training places | Forecasts |
 | brouter.de, tile.openstreetmap.org | Route start point (home or work) and waypoints; map area | `/routes`, `/newroute` |
+| nominatim.openstreetmap.org | A place typed in free text, or a session location that isn't one of your places | `/routes`, `/newroute` |
 | fr.wikibooks.org | Dish names | `/eat` recipes |
 | GIPHY | A few English keywords | GIFs, `/meme` |
 
