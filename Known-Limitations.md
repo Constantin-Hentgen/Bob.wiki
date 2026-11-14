@@ -11,7 +11,7 @@ The coach speaks French or English ([`BOT_LANGUAGE`](Configuration#bot-language)
 * Food lookups go through the French Ciqual table: the coach translates food names, so an unusual dish may match a less precise entry.
 * Log lines, memory categories and Telegram command aliases (`/nutri`, `/parcours`) stay in French.
 
-Adding a language means translating `running_coach/locales/en.py` into a new module; see [Contributing](Contributing#add-a-language).
+Adding a language means translating `running_coach/locales/en.py` into a new module; see [Contributing](Contributing#common-tasks).
 
 ### Single user
 
