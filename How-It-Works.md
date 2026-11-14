@@ -28,7 +28,7 @@ flowchart LR
 | `app.py` | FastAPI app (`/health` only), startup connectivity checks, starts the bot and schedules the jobs |
 | `bot.py` | Bot core: message queue (messages in a row answered together), voice, ask and deliver, authorization, error handler, button dispatch, proposals, `build_bot` |
 | `handlers/ui.py` | Sending (one message per paragraph, typing pauses, max 4 in a row), keyboards, meal buttons |
-| `handlers/meals.py` | `/eat`, meal buttons and questions, suggestions before meals, dish of the week, evening nutrition check |
+| `handlers/meals.py` | `/eat`, meal buttons and questions, suggestions before meals, dish of the week, evening nutrition recap |
 | `handlers/kitchen.py` | Shopping checklist, `/recipes`, `/stock`, keep-by checks |
 | `handlers/runs.py` | New-run detection, debriefs, check-ins |
 | `handlers/jobs.py` | Morning briefing, weekly review, weather alerts |
@@ -65,7 +65,7 @@ Only scheduled when `TELEGRAM_CHAT_ID` is set. Times are in `COACH_TZ`.
 |---|---|---|
 | Morning briefing | daily | `BRIEFING_TIME` |
 | Weekly review | weekly | `WEEKLY_REVIEW_TIME` |
-| Evening nutrition check | daily | `NUTRITION_CHECK_TIME` |
+| Evening nutrition recap | daily | `NUTRITION_CHECK_TIME` |
 | Dish of the week | weekly | `NEW_DISH_TIME` |
 | Keep-by check | daily | `PANTRY_CHECK_TIME` |
 | Meal suggestions | daily, each time | `EAT_SUGGEST_TIMES` |

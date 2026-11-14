@@ -450,9 +450,9 @@ When « tu as mangé quoi ? » is asked, only if no meal was logged since the pr
 
 * `NUTRITION_CHECK_TIME=...`
 
-**Type:** `HH:MM` or `off`. **Default:** `22:30`.
+**Type:** `HH:MM` or `off`. **Default:** `22:00` [Changed in v3.2.0: was `22:30`].
 
-Evening check; a message is sent only if the day was off. See [Meals and Nutrition](Meals-and-Nutrition#evening-check). E.g., `NUTRITION_CHECK_TIME=23:00`.
+Time of the daily nutrition recap (dishes, calories vs needs, macros), followed by a coach note when the day was off. See [Meals and Nutrition](Meals-and-Nutrition#evening-recap). E.g., `NUTRITION_CHECK_TIME=23:00`.
 
 ### Keep-By Check Time
 
