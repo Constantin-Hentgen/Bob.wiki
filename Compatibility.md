@@ -17,8 +17,8 @@ Dependencies are pinned in [`uv.lock`](https://github.com/Constantin-Hentgen/Run
 ### Required services
 
 * **Telegram**: a bot token from @BotFather. The bot uses long polling, so no public URL or webhook is needed.
-* **Anthropic API**: an API key. Default models are `claude-haiku-5-5` and `claude-sonnet-5-5` (see [Configuration](Configuration#conversation-model)).
-* **CalDAV server**: one calendar dedicated to running. The project is built and documented against [Radicale](https://radicale.org); other CalDAV servers are not tested.
+* **A language model with tool calling**: Anthropic, or any OpenAI-compatible API: OpenAI, DeepSeek, Mistral, OpenRouter, Groq, Gemini, or a local Ollama / LM Studio / vLLM server (see [Model Provider](Configuration#model-provider)). Small local models often call tools poorly; a 14B+ model with good tool support is a sensible minimum.
+* **CalDAV server**: one calendar dedicated to running, on any CalDAV server (Radicale, Nextcloud, Baïkal, SOGo, Fastmail, iCloud…). The project is developed against [Radicale](https://radicale.org).
 
 ### Optional services
 

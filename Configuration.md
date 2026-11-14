@@ -10,23 +10,25 @@ Environment Variables
 
 | Option | Documented under |
 |---|---|
-| `ANTHROPIC_API_KEY` | [Anthropic API Key](#anthropic-api-key) |
+| `LLM_PROVIDER` | [Model Provider](#model-provider) |
+| `LLM_API_KEY` | [Model API Key](#model-api-key) |
+| `LLM_BASE_URL` | [Model API URL](#model-api-url) |
 | `TELEGRAM_BOT_TOKEN` | [Telegram Bot Token](#telegram-bot-token) |
 | `TELEGRAM_CHAT_ID` | [Telegram Chat ID](#telegram-chat-id) |
-| `RADICALE_URL` | [Training Calendar URL](#training-calendar-url) |
-| `RADICALE_USER` | [CalDAV User](#caldav-user) |
-| `RADICALE_PASS` | [CalDAV Password](#caldav-password) |
+| `CALDAV_URL` | [Training Calendar URL](#training-calendar-url) |
+| `CALDAV_USER` | [CalDAV User](#caldav-user) |
+| `CALDAV_PASS` | [CalDAV Password](#caldav-password) |
 | `BOT_NAME` | [Coach Name](#coach-name) |
 | `BOT_LANGUAGE` | [Bot Language](#bot-language) |
-| `CLAUDE_MODEL` | [Conversation Model](#conversation-model) |
-| `CLAUDE_PLANNING_MODEL` | [Planning Model](#planning-model) |
-| `CLAUDE_MAX_TOKENS` | [Max Output Tokens](#max-output-tokens) |
-| `CLAUDE_MAX_TOOL_ROUNDS` | [Max Tool Rounds](#max-tool-rounds) |
+| `LLM_MODEL` | [Conversation Model](#conversation-model) |
+| `LLM_PLANNING_MODEL` | [Planning Model](#planning-model) |
+| `LLM_MAX_TOKENS` | [Max Output Tokens](#max-output-tokens) |
+| `LLM_MAX_TOOL_ROUNDS` | [Max Tool Rounds](#max-tool-rounds) |
 | `HISTORY_MESSAGES` | [Conversation History](#conversation-history) |
 | `COACH_SEED_MEMORY` | [Seed Memory](#seed-memory) |
 | `COACH_TZ` | [Time Zone](#time-zone) |
-| `RADICALE_SHOPPING_URL` | [Shopping Calendar URL](#shopping-calendar-url) |
-| `RADICALE_TASKS_URL` | [Shopping Calendar URL (old name) (deprecated)](#shopping-calendar-url-old-name) |
+| `CALDAV_SHOPPING_URL` | [Shopping Calendar URL](#shopping-calendar-url) |
+| `ANTHROPIC_API_KEY`, `CLAUDE_*`, `RADICALE_*` | [Old Names (deprecated)](#old-names) |
 | `PLANNING_HORIZON_DAYS` | [Planning Horizon](#planning-horizon) |
 | `CALENDAR_CONTEXT_DAYS` | [Calendar Context](#calendar-context) |
 | `DREEVE_URL` | [Dreeve URL](#dreeve-url) |
@@ -68,13 +70,49 @@ Environment Variables
 Required
 --------
 
-### Anthropic API Key
+### Model Provider
 
-* `ANTHROPIC_API_KEY=...`
+[Since v3.3.0]
 
-**Type:** string. **Default:** none (required).
+* `LLM_PROVIDER=...`
 
-API key used for every call to Claude. Without it the coach can't answer; startup logs `[CONFIG] ANTHROPIC_API_KEY manquante`. E.g., `ANTHROPIC_API_KEY=sk-ant-...`.
+**Type:** one of the values below. **Default:** `anthropic`, or `openai-compatible` when only [`LLM_BASE_URL`](#model-api-url) is set.
+
+The API the coach talks to. Anthropic uses its own API; every other provider uses the OpenAI-compatible Chat Completions API with tool calling. The model must support tool (function) calling: the coach works through tools for everything it writes.
+
+| Value | Provider | API URL used | Default models |
+|---|---|---|---|
+| `anthropic` | Anthropic (Claude) | api.anthropic.com | `claude-haiku-5-5` / `claude-sonnet-5-5` |
+| `openai` | OpenAI | `https://api.openai.com/v1` | none: set [`LLM_MODEL`](#conversation-model) |
+| `deepseek` | DeepSeek | `https://api.deepseek.com` | `deepseek-chat` |
+| `mistral` | Mistral | `https://api.mistral.ai/v1` | `mistral-small-latest` / `mistral-large-latest` |
+| `openrouter` | OpenRouter | `https://openrouter.ai/api/v1` | none |
+| `groq` | Groq | `https://api.groq.com/openai/v1` | none |
+| `gemini` | Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | none |
+| `ollama` | Ollama on the Docker host | `http://host.docker.internal:11434/v1` | none |
+| `openai-compatible` | Any other compatible server (LM Studio, vLLM, llama.cpp, LiteLLM…) | [`LLM_BASE_URL`](#model-api-url) (required) | none |
+
+E.g., `LLM_PROVIDER=mistral`.
+
+### Model API Key
+
+[Since v3.3.0]
+
+* `LLM_API_KEY=...`
+
+**Type:** string. **Default:** none (required, except for `ollama` and `openai-compatible`, which are often local servers without authentication).
+
+API key of the [provider](#model-provider), sent as a Bearer token (or as Anthropic's API key). Without it the coach can't answer; startup logs `[CONFIG] LLM_API_KEY manquante`. Falls back to the old `ANTHROPIC_API_KEY`. E.g., `LLM_API_KEY=sk-...`.
+
+### Model API URL
+
+[Since v3.3.0]
+
+* `LLM_BASE_URL=...`
+
+**Type:** URL. **Default:** the [provider](#model-provider)'s URL.
+
+Overrides the API URL: a proxy, Ollama on another machine or port, a self-hosted server. Point it at the API root, the coach adds `/chat/completions`. Set alone, without `LLM_PROVIDER`, it selects `openai-compatible`. E.g., `LLM_BASE_URL=http://192.168.1.10:1234/v1`.
 
 ### Telegram Bot Token
 
@@ -94,27 +132,35 @@ The only chat the bot obeys. While empty, the bot runs in setup mode: it replies
 
 ### Training Calendar URL
 
-* `RADICALE_URL=...`
+* `CALDAV_URL=...`
 
 **Type:** URL. **Default:** none (required).
 
-Full CalDAV URL of the calendar dedicated to running, including the calendar ID. The coach creates, moves and deletes events in it. E.g., `RADICALE_URL=https://radicale.example.com/me/1a2b3c/`.
+Full URL of the calendar dedicated to running, on any CalDAV server: Radicale, Nextcloud, Baïkal, SOGo, Fastmail, iCloud (with an app-specific password)… Use the calendar's own URL, not the server root. The coach creates, moves and deletes events in it. Falls back to the old `RADICALE_URL`.
+
+| Server | Calendar URL looks like |
+|---|---|
+| Radicale | `https://dav.example.com/me/1a2b3c4d-…/` |
+| Nextcloud | `https://cloud.example.com/remote.php/dav/calendars/me/running/` |
+| Baïkal | `https://baikal.example.com/dav.php/calendars/me/running/` |
+
+E.g., `CALDAV_URL=https://cloud.example.com/remote.php/dav/calendars/me/running/`.
 
 ### CalDAV User
 
-* `RADICALE_USER=...`
+* `CALDAV_USER=...`
 
 **Type:** string. **Default:** none.
 
-CalDAV username, also used for the shopping calendar. E.g., `RADICALE_USER=me`.
+CalDAV username, also used for the shopping calendar. Falls back to the old `RADICALE_USER`. E.g., `CALDAV_USER=me`.
 
 ### CalDAV Password
 
-* `RADICALE_PASS=...`
+* `CALDAV_PASS=...`
 
 **Type:** string. **Default:** none.
 
-CalDAV password, also used for the shopping calendar. E.g., `RADICALE_PASS=secret`.
+CalDAV password (or app password), also used for the shopping calendar. Falls back to the old `RADICALE_PASS`. E.g., `CALDAV_PASS=secret`.
 
 Coach
 -----
@@ -143,37 +189,37 @@ Language the coach speaks: his replies, the help and the `/` command menu, butto
 
 ### Conversation Model
 
-* `CLAUDE_MODEL=...`
+* `LLM_MODEL=...`
 
-**Type:** Anthropic model ID. **Default:** `claude-haiku-5-5`.
+**Type:** model ID of the [provider](#model-provider). **Default:** the provider's default model (see the table); required for providers without one.
 
-Model used for everything except the weekly review: conversation, voice notes, debriefs, briefing, meals, shopping. E.g., `CLAUDE_MODEL=claude-haiku-5-5`.
+Model used for everything except the weekly review: conversation, voice notes, debriefs, briefing, meals, shopping. Pick a model with tool calling. Falls back to the old `CLAUDE_MODEL`. E.g., `LLM_MODEL=gpt-5-mini` (OpenAI), `LLM_MODEL=anthropic/claude-haiku-5-5` (OpenRouter), `LLM_MODEL=qwen3:14b` (Ollama).
 
 ### Planning Model
 
 [Since v3.0.0]
 
-* `CLAUDE_PLANNING_MODEL=...`
+* `LLM_PLANNING_MODEL=...`
 
-**Type:** Anthropic model ID. **Default:** `claude-sonnet-5-5`.
+**Type:** model ID of the [provider](#model-provider). **Default:** the provider's planning model (see the table), otherwise [`LLM_MODEL`](#conversation-model).
 
-Model used only for the [weekly review](Coaching#weekly-review), automatic or `/review`. Set it to the conversation model to use one model everywhere. E.g., `CLAUDE_PLANNING_MODEL=claude-haiku-5-5`.
+Model used only for the [weekly review](Coaching#weekly-review), automatic or `/review`. Set it to the conversation model to use one model everywhere. Falls back to the old `CLAUDE_PLANNING_MODEL`. E.g., `LLM_PLANNING_MODEL=claude-haiku-5-5`.
 
 ### Max Output Tokens
 
-* `CLAUDE_MAX_TOKENS=...`
+* `LLM_MAX_TOKENS=...`
 
-**Type:** integer. **Default:** `16000`.
+**Type:** integer. **Default:** `16000` with `anthropic`, `8000` otherwise.
 
-Maximum output tokens per model call. E.g., `CLAUDE_MAX_TOKENS=8000`.
+Maximum output tokens per model call. Lower it if the provider rejects the value. Falls back to the old `CLAUDE_MAX_TOKENS`. E.g., `LLM_MAX_TOKENS=4000`.
 
 ### Max Tool Rounds
 
-* `CLAUDE_MAX_TOOL_ROUNDS=...`
+* `LLM_MAX_TOOL_ROUNDS=...`
 
 **Type:** integer. **Default:** `25`.
 
-Safeguard: maximum tool round-trips per message before the run stops and reports it. E.g., `CLAUDE_MAX_TOOL_ROUNDS=15`.
+Safeguard: maximum tool round-trips per message before the run stops and reports it. Falls back to the old `CLAUDE_MAX_TOOL_ROUNDS`. E.g., `LLM_MAX_TOOL_ROUNDS=15`.
 
 ### Conversation History
 
@@ -208,23 +254,29 @@ Calendar and Shopping
 
 [Since v3.0.0]
 
-* `RADICALE_SHOPPING_URL=...`
+* `CALDAV_SHOPPING_URL=...`
 
 **Type:** URL, or `off`. **Default:** empty (disabled).
 
-Full URL of a separate shopping calendar. `/shopping` then also saves the list as one event at your shopping time, with the checklist in its description, kept in sync with the Telegram checklist. Ignored (with an error log) if it equals `RADICALE_URL`. See [Meals and Nutrition](Meals-and-Nutrition#shopping-list). E.g., `RADICALE_SHOPPING_URL=https://radicale.example.com/me/shopping-id/`.
+Full URL of a separate shopping calendar. `/shopping` then also saves the list as one event at your shopping time, with the checklist in its description, kept in sync with the Telegram checklist. Same server and credentials as the training calendar. Ignored (with an error log) if it equals `CALDAV_URL`. See [Meals and Nutrition](Meals-and-Nutrition#shopping-list). E.g., `CALDAV_SHOPPING_URL=https://cloud.example.com/remote.php/dav/calendars/me/shopping/`.
 
-### Shopping Calendar URL (old name)
+### Old Names
 
-[Since v3.0.0]
+**Note:** Deprecated since v3.3.0: use the new names. Existing deployments keep working unchanged.
 
-**Note:** Deprecated: use `RADICALE_SHOPPING_URL`.
+Each old name is still read when its new name is empty.
 
-* `RADICALE_TASKS_URL=...`
-
-**Type:** URL. **Default:** empty.
-
-Old name of `RADICALE_SHOPPING_URL`, still read when the new name is empty.
+| Old name | New name |
+|---|---|
+| `ANTHROPIC_API_KEY` | [`LLM_API_KEY`](#model-api-key) |
+| `CLAUDE_MODEL` | [`LLM_MODEL`](#conversation-model) |
+| `CLAUDE_PLANNING_MODEL` | [`LLM_PLANNING_MODEL`](#planning-model) |
+| `CLAUDE_MAX_TOKENS` | [`LLM_MAX_TOKENS`](#max-output-tokens) |
+| `CLAUDE_MAX_TOOL_ROUNDS` | [`LLM_MAX_TOOL_ROUNDS`](#max-tool-rounds) |
+| `RADICALE_URL` | [`CALDAV_URL`](#training-calendar-url) |
+| `RADICALE_USER` | [`CALDAV_USER`](#caldav-user) |
+| `RADICALE_PASS` | [`CALDAV_PASS`](#caldav-password) |
+| `RADICALE_SHOPPING_URL`, `RADICALE_TASKS_URL` | [`CALDAV_SHOPPING_URL`](#shopping-calendar-url) |
 
 ### Planning Horizon
 

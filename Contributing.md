@@ -23,7 +23,7 @@ This command runs the test suite:
 uv run pytest
 ```
 
-Tests need no API key and no network: Telegram, Claude, CalDAV, Dreeve and HTTP calls are faked. Guard tests also check that every variable read by the code is passed by `docker-compose.yml` and documented in `.env.example`, and that every command appears in the help text. CI runs the suite on every push and pull request.
+Tests need no API key and no network: Telegram, the language model, CalDAV, Dreeve and HTTP calls are faked. Guard tests also check that every variable read by the code is passed by `docker-compose.yml` and documented in `.env.example`, and that every command appears in the help text. CI runs the suite on every push and pull request.
 
 ### Conventions
 

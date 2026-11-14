@@ -33,7 +33,7 @@ docker compose logs -f
 |---|---|
 | `[CONFIG] … : activé` / `désactivé` | Which optional features are on |
 | `[CONFIG] <NAME> manquante` | A required variable is empty |
-| `[RADICALE] CalDAV OK : N événement(s) sur 7 jours` | The training calendar is reachable |
+| `[CALDAV] Agenda OK : N événement(s) sur 7 jours` | The training calendar is reachable |
 | `[DREEVE] API REST OK` | Dreeve REST works |
 | `[DREEVE MCP] N outil(s) : …` | Dreeve MCP works |
 | `[METEO] Open-Meteo OK.` | Forecasts work |

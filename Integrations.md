@@ -5,9 +5,9 @@ Every external service, what it's used for and how it's configured.
 
 | Service | Used for | Access | Settings |
 |---|---|---|---|
-| Anthropic (Claude) | The coach itself | API key | `ANTHROPIC_API_KEY`, `CLAUDE_MODEL`, `CLAUDE_PLANNING_MODEL` |
+| Language model (Anthropic or OpenAI-compatible) | The coach itself | API key, or a local server | `LLM_*` |
 | Telegram | Chat, buttons, voice notes | Bot token, long polling | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
-| Radicale / CalDAV | Training plan, shopping event | Read and write | `RADICALE_*` |
+| CalDAV server | Training plan, shopping event | Read and write | `CALDAV_*` |
 | Dreeve REST | Load, run history, new runs | Read-only | `DREEVE_URL`, `DREEVE_API_KEY` |
 | Dreeve MCP | Laps, splits, zones, records… on demand | Read-only | `DREEVE_MCP_KEY`, `DREEVE_MCP_URL` |
 | Open-Meteo | Forecasts per training place | No key | `WEATHER_LOCATIONS`, `WEATHER_API_URL` |
@@ -17,13 +17,13 @@ Every external service, what it's used for and how it's configured.
 | GIPHY | Occasional GIFs, `/meme` | API key | `GIPHY_API_KEY` |
 | faster-whisper | Voice transcription | Local | `WHISPER_MODEL` |
 
-### Anthropic
+### Language model
 
-`CLAUDE_MODEL` handles conversation, debriefs, the briefing, shopping and meals; `CLAUDE_PLANNING_MODEL` handles only the weekly review. Each call has a 90 s timeout, each message 240 s overall. Token usage is logged after every reply.
+[`LLM_PROVIDER`](Configuration#model-provider) picks the API: Anthropic's Messages API (with prompt caching), or the OpenAI-compatible Chat Completions API with tool calling for every other provider. `LLM_MODEL` handles conversation, debriefs, the briefing, shopping and meals; `LLM_PLANNING_MODEL` handles only the weekly review. Each call has a 90 s timeout, each message 240 s overall. Token usage is logged after every reply.
 
-### Radicale (CalDAV)
+### CalDAV
 
-Give the coach a calendar **dedicated to running** (`RADICALE_URL`, the full calendar URL). It identifies events by UID, never by title, reads every write back, and refuses to touch past events. An optional separate shopping calendar (`RADICALE_SHOPPING_URL`) receives one event per shopping list, with the checklist in its description; the coach only replaces its own upcoming list there.
+Give the coach a calendar **dedicated to running** on any CalDAV server (`CALDAV_URL`, the full calendar URL). It identifies events by UID, never by title, reads every write back, and refuses to touch past events. An optional separate shopping calendar (`CALDAV_SHOPPING_URL`) receives one event per shopping list, with the checklist in its description; the coach only replaces its own upcoming list there.
 
 ### Dreeve
 

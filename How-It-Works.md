@@ -1,7 +1,7 @@
 How It Works
 ============
 
-One Python process (FastAPI + uvicorn) runs the Telegram bot by long polling and an APScheduler for timed jobs. The AI part is a Claude tool loop; everything that must be exact (calendar writes, failure reports, nutrition, weather hazards, routes) is computed by the code.
+One Python process (FastAPI + uvicorn) runs the Telegram bot by long polling and an APScheduler for timed jobs. The AI part is a tool loop on the configured language model; everything that must be exact (calendar writes, failure reports, nutrition, weather hazards, routes) is computed by the code.
 
 The runtime components and the services they talk to:
 
@@ -10,11 +10,11 @@ flowchart LR
     TG[Telegram] <--> CORE[bot.py<br/>queue · auth · dispatch]
     CORE --- H[handlers/<br/>ui · meals · kitchen · runs · jobs · info]
     SCHED[APScheduler<br/>briefing · review · meals · weather · new runs] --> H
-    H --> AGENT[agent.py<br/>Claude tool loop]
-    AGENT <--> CLAUDE[(Anthropic API)]
+    H --> AGENT[agent.py<br/>tool loop]
+    AGENT <--> LLM[llm.py] <--> CLAUDE[(Anthropic or OpenAI-compatible API)]
     AGENT -- context --> CTX[calendar · weather · Dreeve history · stock · meals · nutrition]
     AGENT -- tools --> TOOLS[tools.py]
-    TOOLS --> CAL[(Radicale CalDAV)]
+    TOOLS --> CAL[(CalDAV server)]
     TOOLS --> STATE[(coach_state.json)]
     TOOLS --> EXT[(Wikibooks · GIPHY)]
     AGENT -- MCP tools --> DRV[(Dreeve, read-only)]
@@ -52,7 +52,7 @@ flowchart LR
 1. **Queue**: messages sent within 4 s of each other are merged into one request.
 2. **Ask**: `agent.ask` takes a global lock (one run at a time, so no concurrent calendar writes) and a 240 s overall limit.
 3. **Context**: calendar (`CALENDAR_CONTEXT_DAYS`), weather, Dreeve load and run history, goals, check-ins, stock, meals and nutrition balance are gathered and added to the message. Memory and goals sit in the system prompt, a stable prefix that is cached.
-4. **Tool loop**: the model calls tools (up to `CLAUDE_MAX_TOOL_ROUNDS`); each call is recorded in a ledger.
+4. **Tool loop**: the model calls tools (up to `LLM_MAX_TOOL_ROUNDS`); each call is recorded in a ledger.
 5. **Corrections**: at most 2 extra rounds if the reply is empty, dodges the question, announces a proposal it didn't record, writes tool calls as text, or is too long.
 6. **Report**: the code adds one plain sentence per failed action, and a warning if the reply claims a calendar change that didn't happen.
 7. **Delivery**: one Telegram message per paragraph, proposals each in their own message with buttons.

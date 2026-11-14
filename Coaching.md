@@ -23,7 +23,7 @@ Send a voice note instead of text. It is transcribed on your server with faster-
 
 ### Calendar planning
 
-The coach creates, moves, edits and deletes sessions in the calendar from [`RADICALE_URL`](Configuration#training-calendar-url). Every write is read back from the server; a write that fails or doesn't read back correctly is reported in one plain sentence under the reply.
+The coach creates, moves, edits and deletes sessions in the calendar from [`CALDAV_URL`](Configuration#training-calendar-url). Every write is read back from the server; a write that fails or doesn't read back correctly is reported in one plain sentence under the reply.
 
 **Note:** Past events are never edited or deleted, and events are identified by UID, never by title. See [Privacy and Safeguards](Privacy-and-Safeguards#safeguards).
 

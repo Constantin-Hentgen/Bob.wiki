@@ -17,7 +17,7 @@ Running Coach suggests meals, keeps your shopping list and kitchen stock, logs w
 
 ### Shopping list
 
-`/shopping` builds a list for the coming days from your goals, your sessions and your stock, with the days it covers and an estimated cost. It arrives as a checklist grouped by aisle: tap an item when it's in the basket, « 🧹 Tout décocher » resets it. Edit it in chat (« enlève le poisson », « j'ai déjà les bananes »). With [`RADICALE_SHOPPING_URL`](Configuration#shopping-calendar-url), the list is also one event in your shopping calendar, kept in sync. `/recipes` gives meal-prep recipes for it, planned around your [`MEAL_BOXES`](Configuration#meal-prep-boxes).
+`/shopping` builds a list for the coming days from your goals, your sessions and your stock, with the days it covers and an estimated cost. It arrives as a checklist grouped by aisle: tap an item when it's in the basket, « 🧹 Tout décocher » resets it. Edit it in chat (« enlève le poisson », « j'ai déjà les bananes »). With [`CALDAV_SHOPPING_URL`](Configuration#shopping-calendar-url), the list is also one event in your shopping calendar, kept in sync. `/recipes` gives meal-prep recipes for it, planned around your [`MEAL_BOXES`](Configuration#meal-prep-boxes).
 
 ### Stock
 

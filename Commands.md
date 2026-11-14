@@ -73,7 +73,7 @@ A debrief of your latest Dreeve run, like the [automatic one](Coaching#debriefs-
 
 [Since v3.0.0]
 
-The [weekly review](Coaching#weekly-review) of the current week, on [`CLAUDE_PLANNING_MODEL`](Configuration#planning-model).
+The [weekly review](Coaching#weekly-review) of the current week, on [`LLM_PLANNING_MODEL`](Configuration#planning-model).
 
 ### /briefing
 

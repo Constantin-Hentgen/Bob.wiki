@@ -17,7 +17,8 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 | The container stops with `… doit être au format HH:MM ou « off »` | A time setting is malformed | Use `08:00` or `off` (see [Configuration](Configuration#training-places) for the formats) |
 | `… doit être un entier` / `… doit être un nombre` | A numeric setting contains text | Fix the value |
 | `WEATHER_LOCATIONS : « … » doit être au format « Nom: latitude, longitude »` | Malformed places | `Maison: 48.85, 2.35 \| Travail: 48.89, 2.24` |
-| `[CONFIG] RADICALE_SHOPPING_URL est l'agenda d'entraînement` | Shopping and training calendars are the same | Use a separate calendar, or leave it empty |
+| `[CONFIG] CALDAV_SHOPPING_URL est l'agenda d'entraînement` | Shopping and training calendars are the same | Use a separate calendar, or leave it empty |
+| `ValueError: LLM_PROVIDER='…' inconnu` | Unknown model provider | Use one of the [listed providers](Configuration#model-provider), or `openai-compatible` with `LLM_BASE_URL` |
 | Portainer: `invalid environment variable: =` (Docker message) | A value spread over several lines, or an empty row | Keep every value on one line |
 | A new variable from `.env.example` has no effect | It isn't passed by your `docker-compose.yml` | Update the repository (*Pull and redeploy*) |
 
@@ -31,14 +32,24 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 | « Oups, mon message n'est pas parti 🥲 » | Sending a reply to Telegram failed | Try again; check the logs for the network error |
 | « ⚠️ J'ai eu un bug en route 🥲 » under a reply | An error or the 240 s limit per message (log `Délai global dépassé`) | Retry; look for the error just before in the logs |
 
+### Language model
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| « ⚠️ J'ai eu un bug en route 🥲 » and log `API du modèle (…) : HTTP 401` | Wrong `LLM_API_KEY` for this provider | Check the key and [`LLM_PROVIDER`](Configuration#model-provider) |
+| Log `API du modèle (…) : HTTP 404` or `400 … model` | `LLM_MODEL` unknown to this provider | Use a model ID from the provider's list |
+| Log `HTTP 400 … tools` / `does not support tools` | The model can't call tools | Pick a model with tool (function) calling |
+| `Connection refused` with `ollama` | Ollama listens only on 127.0.0.1 | Start Ollama with `OLLAMA_HOST=0.0.0.0`, or set `LLM_BASE_URL` |
+| The coach describes actions without doing them | Weak tool calling (common with small local models) | Use a larger model |
+
 ### Calendar
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `[RADICALE] Échec de connexion CalDAV` | `RADICALE_URL` points to the server root, or wrong credentials | Use the **calendar** URL (with its ID) |
+| `[CALDAV] Échec de connexion à l'agenda` | `CALDAV_URL` points to the server root, or wrong credentials | Use the **calendar** URL (with its ID) |
 | « ⚠️ J'ai pas réussi à … dans ton agenda. On réessaie ? » | A write failed or didn't read back correctly | Check the calendar and the logs, then ask again |
 | « ⚠️ Attention, en vrai rien n'a changé dans ton agenda. » | The coach claimed a change without making it | Ask again; nothing was modified |
-| « ⚠️ J'ai pas réussi à mettre ta liste de courses dans l'agenda courses. » | Shopping calendar write failed | Check `RADICALE_SHOPPING_URL` (full calendar URL) |
+| « ⚠️ J'ai pas réussi à mettre ta liste de courses dans l'agenda courses. » | Shopping calendar write failed | Check `CALDAV_SHOPPING_URL` (full calendar URL) |
 | Sessions are one hour off | Time zone | Check `COACH_TZ` |
 
 ### Dreeve and weather

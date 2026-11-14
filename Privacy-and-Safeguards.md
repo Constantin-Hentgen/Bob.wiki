@@ -13,7 +13,7 @@ Running Coach is self-hosted and single-user. This page lists what stays on your
 
 | Destination | What | When |
 |---|---|---|
-| Anthropic | Your message (or voice transcription) and the coach's context: calendar, weather, Dreeve data, memory, goals, check-ins, stock, meals | Every coach reply |
+| Your language model provider (Anthropic, OpenAI…; nothing leaves your network with a local server) | Your message (or voice transcription) and the coach's context: calendar, weather, Dreeve data, memory, goals, check-ins, stock, meals | Every coach reply |
 | Your CalDAV server | Training sessions, shopping event | When the coach plans |
 | Your Dreeve instance | Read requests only | Every reply, new-run checks |
 | Open-Meteo | Coordinates of your training places | Forecasts |

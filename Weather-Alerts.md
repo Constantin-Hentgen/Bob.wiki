@@ -10,7 +10,7 @@ Every [`RAIN_ALERT_CHECK_MINUTES`](Configuration#alert-check-interval), sessions
 * all-day events and events longer than 5 hours;
 * events whose title contains a word from [`RAIN_ALERT_SKIP_KEYWORDS`](Configuration#skipped-keywords).
 
-**Note:** Alerts need [`WEATHER_LOCATIONS`](Configuration#training-places), `RADICALE_URL` and `TELEGRAM_CHAT_ID`.
+**Note:** Alerts need [`WEATHER_LOCATIONS`](Configuration#training-places), `CALDAV_URL` and `TELEGRAM_CHAT_ID`.
 
 ### Session place
 
