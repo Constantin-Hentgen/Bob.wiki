@@ -137,4 +137,4 @@ A GIF that sums up your training day, with one line. Needs [`GIPHY_API_KEY`](Con
 
 ### /help
 
-The command list, in French.
+The command list, in the [bot's language](Configuration#bot-language).

@@ -17,6 +17,7 @@ Environment Variables
 | `RADICALE_USER` | [CalDAV User](#caldav-user) |
 | `RADICALE_PASS` | [CalDAV Password](#caldav-password) |
 | `BOT_NAME` | [Coach Name](#coach-name) |
+| `BOT_LANGUAGE` | [Bot Language](#bot-language) |
 | `CLAUDE_MODEL` | [Conversation Model](#conversation-model) |
 | `CLAUDE_PLANNING_MODEL` | [Planning Model](#planning-model) |
 | `CLAUDE_MAX_TOKENS` | [Max Output Tokens](#max-output-tokens) |
@@ -127,6 +128,18 @@ Coach
 **Type:** string, max 32 characters. **Default:** `Bob`.
 
 Name of the coach: his persona in the system prompt, the bot's Telegram display name (set at startup if it differs) and the help text. E.g., `BOT_NAME=Ginette`.
+
+### Bot Language
+
+[Since v3.2.0]
+
+* `BOT_LANGUAGE=...`
+
+**Type:** `fr` or `en` (`en-GB`, `English`… are read as `en`). **Default:** `fr`.
+
+Language the coach speaks: his replies, the help and the `/` command menu, buttons, weather forecast and alerts, recaps, route captions, day names and number formats. Voice messages are transcribed in this language, and recipes come from the matching Wikibooks cookbook. An unsupported value falls back to French with an error in the logs. E.g., `BOT_LANGUAGE=en`.
+
+**Note:** The coach's internal instructions stay in French in both languages, and the [Ciqual](Integrations#ciqual) food table only has French names: the coach searches it in French and answers in your language. See [Known Limitations](Known-Limitations#languages).
 
 ### Conversation Model
 

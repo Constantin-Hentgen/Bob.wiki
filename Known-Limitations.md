@@ -3,9 +3,15 @@ Known Limitations
 
 What Running Coach does not do, or does only approximately. Most of these are design choices for a single-user, self-hosted bot.
 
-### French only
+### Languages
 
-The bot's prompts, replies, alerts and command descriptions are in French. There is no language setting.
+The coach speaks French or English ([`BOT_LANGUAGE`](Configuration#bot-language)) [Changed in v3.2.0]. In English:
+
+* Dates are written day/month (`Sun 15/11`) and prices in euros.
+* Food lookups go through the French Ciqual table: the coach translates food names, so an unusual dish may match a less precise entry.
+* Log lines, memory categories and Telegram command aliases (`/nutri`, `/parcours`) stay in French.
+
+Adding a language means translating `running_coach/locales/en.py` into a new module; see [Contributing](Contributing#add-a-language).
 
 ### Single user
 

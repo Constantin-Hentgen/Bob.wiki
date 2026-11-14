@@ -5,7 +5,7 @@ How the coach plans your training, remembers you and reports on your runs. Every
 
 ### Talking to the coach
 
-Write or speak in French. Messages sent within a few seconds of each other are answered together.
+Write or speak in the [bot's language](Configuration#bot-language) (French by default). Messages sent within a few seconds of each other are answered together.
 
 ```text
 Planifie ma semaine prochaine, 4 séances

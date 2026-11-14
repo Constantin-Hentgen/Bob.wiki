@@ -1,7 +1,7 @@
 Running Coach
 =============
 
-Running Coach is a self-hosted AI running coach you talk to on Telegram. The coach (Bob by default) plans your sessions in your own CalDAV calendar, uses your Dreeve training data and the weather, tracks what you eat, and remembers your preferences; he speaks French. The [README](https://github.com/Constantin-Hentgen/Running-Coach#readme) covers installation with Docker Compose; this wiki covers everything after that.
+Running Coach is a self-hosted AI running coach you talk to on Telegram. The coach (Bob by default) plans your sessions in your own CalDAV calendar, uses your Dreeve training data and the weather, tracks what you eat, and remembers your preferences; he speaks French or English. The [README](https://github.com/Constantin-Hentgen/Running-Coach#readme) covers installation with Docker Compose; this wiki covers everything after that.
 
 ### Getting Running Coach running
 

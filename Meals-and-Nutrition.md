@@ -13,7 +13,7 @@ Running Coach suggests meals, keeps your shopping list and kitchen stock, logs w
 * Asking `/eat` again within two hours shows the same options, with « 🔄 Autre chose » for new ones.
 * After [`SHOP_LAST_CALL`](Configuration#shop-last-call) and before 07:00, dishes only use what's in stock.
 * Automatic suggestions are skipped when the meal is eaten elsewhere (e.g. lunch on office days, from the coach's memory and calendar), already logged, or just asked with `/eat`.
-* Recipes are based on the French Wikibooks cookbook when a close recipe exists, and end with a 📖 link to it.
+* Recipes are based on the Wikibooks cookbook in the bot's language (*Livre de cuisine* or *Cookbook*) when a close recipe exists, and end with a 📖 link to it.
 
 ### Shopping list
 

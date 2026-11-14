@@ -44,7 +44,7 @@ Attribution: Anses. 2020. Table de composition nutritionnelle des aliments Ciqua
 
 ### Wikibooks
 
-`/eat` looks up base recipes in the French Wikibooks cookbook (*Livre de cuisine*, CC BY-SA) through the MediaWiki API: only the dish name is sent. Results are cached for a day; after a rate-limit response the lookups pause for 10 minutes. Recipe text is treated as data, never as instructions.
+`/eat` looks up base recipes in the Wikibooks cookbook of the bot's language (*Livre de cuisine* on fr.wikibooks.org or *Cookbook* on en.wikibooks.org, CC BY-SA) through the MediaWiki API: only the dish name is sent. Results are cached for a day; after a rate-limit response the lookups pause for 10 minutes. Recipe text is treated as data, never as instructions.
 
 ### BRouter and OpenStreetMap
 

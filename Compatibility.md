@@ -25,11 +25,11 @@ Dependencies are pinned in [`uv.lock`](https://github.com/Constantin-Hentgen/Run
 * **Dreeve**: REST API (`/api/v1`, key `drv_…`) and MCP over streamable HTTP (key `drvm_…`). Without it, there is no training load, run history or debrief.
 * **Open-Meteo**: no key needed, enabled by [`WEATHER_LOCATIONS`](Configuration#training-places).
 * **GIPHY**: an API key for GIFs and `/meme`.
-* **Public services used without configuration**: brouter.de and tile.openstreetmap.org for [Running Routes](Running-Routes), fr.wikibooks.org for recipes.
+* **Public services used without configuration**: brouter.de, nominatim.openstreetmap.org and tile.openstreetmap.org for [Running Routes](Running-Routes), fr.wikibooks.org or en.wikibooks.org for recipes.
 
 ### Language
 
-The bot's prompts, replies, alerts and command descriptions are in French; there is no setting to change the language. See [Known Limitations](Known-Limitations#french-only).
+French (default) or English, set with [`BOT_LANGUAGE`](Configuration#bot-language). See [Known Limitations](Known-Limitations#languages).
 
 ### Hardware
 

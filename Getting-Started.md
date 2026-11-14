@@ -48,7 +48,7 @@ If a check fails, see [Error Messages](Error-Messages).
 
 ### First conversation
 
-Tell the coach about yourself in French: your goal race, your constraints, your preferences. He stores lasting facts in his memory and goals as structured goals; check them with `/memory` and `/goals`.
+Tell the coach about yourself (in French, or in English with [`BOT_LANGUAGE=en`](Configuration#bot-language)): your goal race, your constraints, your preferences. He stores lasting facts in his memory and goals as structured goals; check them with `/memory` and `/goals`.
 
 ```text
 Semi de Paris le 7 mars, je vise 1h45. Je suis au bureau le lundi et le jeudi, je cours avant 8h.

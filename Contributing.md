@@ -27,7 +27,7 @@ Tests need no API key and no network: Telegram, Claude, CalDAV, Dreeve and HTTP 
 
 ### Conventions
 
-- **Language**: code comments and the bot's texts are in French; docs, issues and commit messages are in English.
+- **Language**: code comments and prompts are in French; docs, issues and commit messages are in English. Every message the code sends to the user goes through `_()` (see below).
 - **Commits**: [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `ci:`. They drive the release notes and version bumps.
 - **Issues**: each change has a GitHub issue on the project board; reference it in the commit (`Fixes #42`).
 - **Keep exact things in code**: anything that must be correct (calendar writes, reports, numbers) is computed by the code, not left to the model.
@@ -37,6 +37,18 @@ Tests need no API key and no network: Telegram, Claude, CalDAV, Dreeve and HTTP 
 **Add an environment variable**: read it in `running_coach/config.py`, add it to `docker-compose.yml` and document it in `.env.example` (the tests fail otherwise), then in [Configuration](Configuration).
 
 **Add a command**: add it to `COMMANDS` and `HELP_TEXT` in `running_coach/commands.py`, write the handler (usually in a `running_coach/handlers/` module) and map it in the handler table of `build_bot()` in `running_coach/bot.py`.
+
+**Write a user-facing message**: wrap the French text in `_()` from `running_coach/i18n.py`, with named fields filled by `.format()` (no f-string inside `_()`), and add its English version to `running_coach/locales/en.py`:
+
+```python
+from .i18n import _
+
+await self._push(_("C'était déjà noté à {time} 👌").format(time=meal["time"]))
+```
+
+The tests fail if a wrapped text has no translation, if the fields differ, or if `_` is used as a variable (write `for __, x in …`).
+
+**Add a language**: copy `running_coach/locales/en.py` to a new module, translate the values, register it in `CATALOGS` (`i18n.py`) and `LANGUAGES` (`config.py`), and add its day names, Whisper vocabulary and Wikibooks source.
 
 **Rebuild the Ciqual table**: download the official Ciqual XML archive, unzip it, then run the build script on that folder:
 
