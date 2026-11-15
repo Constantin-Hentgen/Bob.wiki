@@ -32,7 +32,7 @@ docker compose ps              # status, including the health check
 
 1. Open the stack and set **Repository URL** to `https://github.com/Constantin-Hentgen/Bob` (the old URL still redirects, but update it anyway).
 2. Keep the **same stack name**, so the existing `<stack name>_coach-data` volume is reused.
-3. *Pull and redeploy*. Portainer removes the old `running-coach` container and starts `bob`.
+3. *Pull and redeploy*, then check *Containers*: if the old `running-coach` container is still there, stop and remove it (the data is in the volume, not the container). Two containers polling the same Telegram bot fail with a `Conflict` error.
 
 With plain Docker Compose: `git remote set-url origin https://github.com/Constantin-Hentgen/Bob.git`, `git pull`, then `docker compose up -d --build --remove-orphans` from the same directory (the directory name is the default project name, so do not rename it, or pass `-p <old name>`).
 
