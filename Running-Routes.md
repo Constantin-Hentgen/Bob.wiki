@@ -17,9 +17,9 @@ Both commands take, in any order, a distance in km, a surface and a place. The p
 
 | Surface | Words | What is favoured |
 |---|---|---|
-| Road | `route`, `bitume`, `road` | Paved, quiet ways with the fewest street crossings |
+| Road | `route`, `bitume`, `road` | The most deserted loop on paved ways |
 | Trail | `nature`, `trail`, `chemins`, `terrain` | Unpaved paths, tracks and parks |
-| Mixed | `mixte`, `mixed` | The quietest loop, whatever the surface (the `/routes` default) |
+| Mixed | `mixte`, `mixed` | The most deserted loop, whatever the surface (the `/routes` default) |
 
 What you don't give comes from your **next running session** in the calendar, within 7 days [Changed in v3.3.0, was today or tomorrow]:
 
@@ -39,11 +39,19 @@ A running session is an event with 🏃 or a distance in its title. [Since v3.3.
 
 Each loop goes from the place to two points at a radius fitted to the distance, then back, routed by [BRouter](https://brouter.de) with its hiking profile, which prefers footpaths, parks and quiet streets. Several orientations are tried in parallel within a 45 s budget; the radius is refitted (up to 3 BRouter calls per orientation) until the loop is within 5 % of the distance [Changed in v3.3.0, was 12 %].
 
-Loops are scored on the distance error and on the chosen surface:
+Loops are scored on the distance error, then on **safety and calm: where you meet no one** [Changed in v3.3.0]. Whatever the surface, a loop gains for its share of deserted ways (paths, tracks, bridleways, footways) and loses for:
 
-* **road**: share of paved ways, quiet ways and small streets, minus busy roads and the number of street crossings per km (pedestrian crossings and traffic lights mapped in OpenStreetMap) [Since v3.1.0];
-* **trail**: share of unpaved ways (by OSM `surface`, or paths, tracks and bridleways when it is missing) [Since v3.1.0];
-* **mixed**: share of quiet ways (paths, footways, cycleways, pedestrian streets) and small streets vs busy roads.
+* streets with cars, and even more for busy roads;
+* crowds and bikes: pedestrian streets, living streets, cycleways, and paths tagged `bicycle=designated` (shared with bikes);
+* street crossings per km (pedestrian crossings and traffic lights mapped in OpenStreetMap).
+
+Then the chosen surface adds its own share:
+
+* **road**: paved ways [Since v3.1.0];
+* **trail**: unpaved ways (by OSM `surface`, or paths, tracks and bridleways when it is missing) [Since v3.1.0];
+* **mixed**: nothing more.
+
+Only the loops BRouter proposes are re-ranked: in a dense city, even the best loop can cross many streets, and the caption says how many.
 
 ### The GPX is the map
 
@@ -57,7 +65,7 @@ The map and the GPX file are drawn from exactly the same points.
 
 ### What you receive
 
-An album of maps (OpenStreetMap tiles) with captions such as `6,2 km · 100 % chemins et rues calmes · D+ 21 m`, then an album of GPX files to open in Telegram or any GPS app. Road loops show the paved share and the number of crossings (`5,9 km · 100 % bitume · 100 % voies calmes · 53 traversées`), trail loops the unpaved share, and any loop with at least 15 % on waymarked routes says so (`31 % sur sentiers balisés`).
+An album of maps (OpenStreetMap tiles) with captions such as `7,7 km · 82 % sans voitures ni foule · 47 traversées · D+ 21 m`, then an album of GPX files to open in Telegram or any GPS app. Road loops show the paved share and the number of crossings (`5,9 km · 100 % bitume · 64 % sans voitures ni foule · 53 traversées`), trail loops the unpaved share, and any loop with at least 15 % on waymarked routes says so (`31 % sur sentiers balisés`).
 
 ### Never-run loops
 

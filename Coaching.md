@@ -62,7 +62,7 @@ Every day at [`BRIEFING_TIME`](Configuration#morning-briefing-time), the coach r
 
 A few minutes after a new run appears in Dreeve (checked every [`ACTIVITY_POLL_MINUTES`](Configuration#new-run-check-interval)), the coach reacts in one or two short messages: the run vs the plan and your history, and what matters next. Changes are only proposed. If the model fails or takes more than 5 minutes, you still get the run's raw figures.
 
-Then a check-in [Since v3.0.0]: perceived effort with one tap from 1 to 10, then your legs (🟢 Fraîches, 🟡 Normales, 🟠 Lourdes, 🔴 Douleur). Pain triggers a follow-up question. The last 14 days of check-ins are in every reply.
+Then a check-in [Since v3.0.0]: how the run felt with one tap from **0 (dead) to 10 (easy as walking)** [Changed in v3.3.0, was effort 1 to 10 with 10 = all out; older check-ins are converted], then your legs (🟢 Fraîches, 🟡 Normales, 🟠 Lourdes, 🔴 Douleur). Pain triggers a follow-up question. The last 14 days of check-ins are in every reply.
 
 **Note:** The first check after a fresh install only records your latest run as a reference; it is not debriefed. See [Known Limitations](Known-Limitations#first-run-not-debriefed).
 
