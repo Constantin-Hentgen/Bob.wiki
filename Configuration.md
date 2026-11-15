@@ -18,7 +18,6 @@ Environment Variables
 | `CALDAV_URL` | [Training Calendar URL](#training-calendar-url) |
 | `CALDAV_USER` | [CalDAV User](#caldav-user) |
 | `CALDAV_PASS` | [CalDAV Password](#caldav-password) |
-| `BOT_NAME` | [Coach Name](#coach-name) |
 | `BOT_LANGUAGE` | [Bot Language](#bot-language) |
 | `LLM_MODEL` | [Conversation Model](#conversation-model) |
 | `LLM_PLANNING_MODEL` | [Planning Model](#planning-model) |
@@ -164,16 +163,6 @@ CalDAV password (or app password), also used for the shopping calendar. Falls ba
 
 Coach
 -----
-
-### Coach Name
-
-[Since v3.0.0]
-
-* `BOT_NAME=...`
-
-**Type:** string, max 32 characters. **Default:** `Bob`.
-
-Name of the coach: his persona in the system prompt, the bot's Telegram display name (set at startup if it differs) and the help text. E.g., `BOT_NAME=Ginette`.
 
 ### Bot Language
 
