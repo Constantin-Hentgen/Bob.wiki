@@ -21,21 +21,37 @@ Both commands take, in any order, a distance in km, a surface and a place. The p
 | Trail | `nature`, `trail`, `chemins`, `terrain` | Unpaved paths, tracks and parks |
 | Mixed | `mixte`, `mixed` | The quietest loop, whatever the surface (the `/routes` default) |
 
-What you don't give comes from your next session in the calendar, today or tomorrow: its location field, and a distance like « 6,5 km » in its title. A location that isn't one of your places is looked up on the map [Since v3.1.0]. The distance is kept between 2 and 30 km.
+What you don't give comes from your **next running session** in the calendar, within 7 days [Changed in v3.3.0, was today or tomorrow]:
 
-[Since v3.1.0] `/newroute` asks for what is still missing with buttons: the surface (🛣️ Route / 🌲 Nature / 🔀 Mixte), then the distance (5 to 15 km). `/routes` doesn't ask: it uses the first place, 6 km and mixed.
+* **Place**: the session's location field. A location that isn't one of your places is looked up on the map [Since v3.1.0].
+* **Distance**: a distance like « 6,5 km » in its title, otherwise in its description. If there is none but the title gives a duration (« Footing 45 min »), the distance is the duration at the pace in the description (« 7:00-7:15/km »), or at 6:30/km.
+* The distance is kept between 2 and 30 km.
+
+The first message names the session the loop is for (« Pour ta séance de mardi 12:00 (🏃 Footing facile 5 km) : »).
+
+A running session is an event with 🏃 or a distance in its title. [Since v3.3.0] Weekly summaries (📊), bib pickups (🎽) and races (🏁) are skipped, even with « km » in their title.
+
+[Since v3.1.0] `/newroute` asks for what is still missing with buttons: the surface (🛣️ Route / 🌲 Nature / 🔀 Mixte), then the distance (5 to 15 km). `/routes` doesn't ask: without a session, it uses the first place, 6 km and mixed.
 
 **Note:** A free-text place is geocoded with [Nominatim](https://nominatim.openstreetmap.org), preferring results near your first place. If nothing matches, the coach says so; add the city to the name.
 
 ### How loops are built
 
-Each loop goes from the place to two points at a radius fitted to the distance, then back, routed by [BRouter](https://brouter.de) with its hiking profile, which prefers footpaths, parks and quiet streets. Several orientations are tried in parallel within a 45 s budget; a loop is refitted once if it is more than 12 % off the distance.
+Each loop goes from the place to two points at a radius fitted to the distance, then back, routed by [BRouter](https://brouter.de) with its hiking profile, which prefers footpaths, parks and quiet streets. Several orientations are tried in parallel within a 45 s budget; the radius is refitted (up to 3 BRouter calls per orientation) until the loop is within 5 % of the distance [Changed in v3.3.0, was 12 %].
 
 Loops are scored on the distance error and on the chosen surface:
 
 * **road**: share of paved ways, quiet ways and small streets, minus busy roads and the number of street crossings per km (pedestrian crossings and traffic lights mapped in OpenStreetMap) [Since v3.1.0];
 * **trail**: share of unpaved ways (by OSM `surface`, or paths, tracks and bridleways when it is missing) [Since v3.1.0];
 * **mixed**: share of quiet ways (paths, footways, cycleways, pedestrian streets) and small streets vs busy roads.
+
+### The GPX is the map
+
+[Since v3.3.0] When a turning point lands in a dead end (a motorway slip road, a cul-de-sac, a private yard), BRouter goes there and comes back on the same way. On a map that spur is drawn over itself and can't be seen, but a watch following the GPX would send you down it. The coach detects these out-and-back spurs (the track comes back within 30 m of where it was, on the same way, after 60 m to 2 km) and cuts them out, so the loop passes the dead end's entrance without going in. The distance and every caption are recomputed on the remaining track. A loop that still has a spur is never sent.
+
+The map and the GPX file are drawn from exactly the same points.
+
+### Scoring
 
 [Since v3.1.0] Loops that double back on themselves (out-and-back sections, U-turns) are dropped whenever another loop is available. Loops on waymarked hiking routes mapped by the OpenStreetMap community get a bonus. `/routes` keeps the best 2–3 with clearly different orientations.
 

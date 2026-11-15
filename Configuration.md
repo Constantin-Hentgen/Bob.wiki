@@ -583,7 +583,7 @@ Model for local voice transcription (`tiny`, `base`, `small`, `medium`…), down
 
 **Type:** string. **Default:** empty (disabled).
 
-Enables Bob's occasional GIFs and `/meme`. Only a few English keywords are sent to GIPHY. E.g., `GIPHY_API_KEY=...`.
+Enables Bob's occasional GIFs and `/meme`: [iconic reaction memes](Coaching#gifs) from a curated catalogue, served by GIPHY. E.g., `GIPHY_API_KEY=...`.
 
 Technical
 ---------

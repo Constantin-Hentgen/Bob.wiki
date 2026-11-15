@@ -52,7 +52,7 @@ Attribution: Anses. 2020. Table de composition nutritionnelle des aliments Ciqua
 
 ### GIPHY
 
-With `GIPHY_API_KEY`, Bob may send a GIF to open or close a conversation (at most one per session), and `/meme` works. Only a few English keywords are sent.
+With `GIPHY_API_KEY`, Bob may send a GIF to open or close a conversation (at most one per session), and `/meme` works. Memes come from a curated catalogue of GIPHY GIFs, fetched directly; a search, with a few English keywords, happens only when Bob names another iconic meme.
 
 ### Whisper
 

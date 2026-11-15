@@ -121,7 +121,7 @@ Today's meals and nutrients, today's needs vs intake, and the average of the las
 
 [Since v3.0.0]
 
-Two or three running loops around your next session's place, as maps and GPX files. Takes an optional place, distance in km and surface (`route`, `nature`, `mixte`). E.g., `/routes travail 8 nature`. See [Running Routes](Running-Routes).
+Two or three running loops at your next session's distance and place (within 7 days), as maps and GPX files. Takes an optional place, distance in km and surface (`route`, `nature`, `mixte`). E.g., `/routes travail 8 nature`. See [Running Routes](Running-Routes).
 
 ### /newroute
 
@@ -133,7 +133,7 @@ One loop you've never run. Same arguments as `/routes`; the place can be free te
 
 [Since v3.0.0]
 
-A GIF that sums up your training day, with one line. Needs [`GIPHY_API_KEY`](Configuration#giphy-api-key).
+An [iconic meme](Coaching#gifs) that sums up your training day, with one line. Needs [`GIPHY_API_KEY`](Configuration#giphy-api-key).
 
 ### /help
 

@@ -77,3 +77,18 @@ At [`WEEKLY_REVIEW_TIME`](Configuration#weekly-review-time), the code counts pla
 [Since v3.0.0]
 
 With [`GIPHY_API_KEY`](Configuration#giphy-api-key), Bob may send a GIF to open or close a conversation, at most one per session (a session ends after 90 minutes of silence), and never on a serious topic. `/meme` asks for one on purpose.
+
+[Since v3.3.0] GIFs are **iconic reaction memes**, the ones people actually send each other on Reddit, Twitter or Discord, not random clips. They come from a [curated catalogue](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/running_coach/memes.py). Each meme lists the situations it fits:
+
+| Meme | Sent when |
+|---|---|
+| *This is fine* | Everything goes wrong but you carry on: downpour on long-run day, overloaded week |
+| DiCaprio raising his glass | Personal record, goal reached, key session nailed |
+| Homer backing into the bushes | A session quietly skipped, a discreet comeback |
+| Forrest Gump running | A long streak, huge volume, a very long run |
+| SpongeBob exhausted | Dead legs after a hard session or a race |
+| Gandalf, *You shall not pass* | Rest day enforced |
+| Joey doesn't share food | A big, well-earned meal |
+| …and about 20 more | Surprised Pikachu, Michael Scott's « No », Rocky, Baby Yoda sipping, Mr Bean waiting… |
+
+Each meme points to hand-picked GIPHY GIFs (its canonical version), so the GIF is always the meme itself. If no meme fits, Bob sends none. French-only memes (Kaamelott's « C'est pas faux ») are offered only with `BOT_LANGUAGE=fr`.
