@@ -1,7 +1,7 @@
 Weather Alerts
 ==============
 
-Running Coach warns you when the forecast threatens a planned session, and tells you when it clears. Alerts are built by the code in [`weather_alerts.py`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/running_coach/weather_alerts.py), without a model call.
+Bob warns you when the forecast threatens a planned session, and tells you when it clears. Alerts are built by the code in [`weather_alerts.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/weather_alerts.py), without a model call.
 
 ### Which sessions are watched
 

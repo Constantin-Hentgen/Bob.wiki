@@ -1,11 +1,11 @@
-**Getting Running Coach running**
-* [Installation (README)](https://github.com/Constantin-Hentgen/Running-Coach#installation)
+**Getting Bob running**
+* [Installation (README)](https://github.com/Constantin-Hentgen/Bob#installation)
 * [Compatibility](Compatibility)
 * [Getting Started](Getting-Started)
 * [Configuration](Configuration)
 * [Deployment](Deployment)
 
-**Using Running Coach**
+**Using Bob**
 * [Commands](Commands)
 * [Coaching](Coaching)
 * [Weather Alerts](Weather-Alerts)

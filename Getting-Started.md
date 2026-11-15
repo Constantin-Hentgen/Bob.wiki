@@ -1,7 +1,7 @@
 Getting Started
 ===============
 
-What to do after the [installation in the README](https://github.com/Constantin-Hentgen/Running-Coach#installation): get the bot out of setup mode, check that it can reach your services, and introduce yourself to the coach.
+What to do after the [installation in the README](https://github.com/Constantin-Hentgen/Bob#installation): get the bot out of setup mode, check that it can reach your services, and introduce yourself to the coach.
 
 ### Setup mode
 

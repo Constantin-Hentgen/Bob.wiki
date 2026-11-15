@@ -38,7 +38,7 @@ One request covers all places in `WEATHER_LOCATIONS`: daily forecasts for the co
 
 ### Ciqual
 
-The ANSES Ciqual 2020 food composition table (2,298 foods: energy, protein, carbs, fat, sugars, fiber, salt per 100 g) is bundled as `running_coach/data/ciqual_2020.csv` and can be rebuilt from the official XML with `scripts/build_ciqual.py`. The model breaks meals into foods with weights; the code computes the nutrients.
+The ANSES Ciqual 2020 food composition table (2,298 foods: energy, protein, carbs, fat, sugars, fiber, salt per 100 g) is bundled as `bob/data/ciqual_2020.csv` and can be rebuilt from the official XML with `scripts/build_ciqual.py`. The model breaks meals into foods with weights; the code computes the nutrients.
 
 Attribution: Anses. 2020. Table de composition nutritionnelle des aliments Ciqual. [ciqual.anses.fr](https://ciqual.anses.fr), Licence Ouverte / Open Licence.
 

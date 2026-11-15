@@ -3,7 +3,7 @@ Running Routes
 
 [Since v3.0.0]
 
-`/routes` and `/newroute` find running loops that start and end at one of your training places, and send them as maps and GPX files to look at before running. The logic is in [`routes.py`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/running_coach/routes.py).
+`/routes` and `/newroute` find running loops that start and end at one of your training places, and send them as maps and GPX files to look at before running. The logic is in [`routes.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/routes.py).
 
 ### Place, distance and surface
 

@@ -3,7 +3,7 @@ Meals and Nutrition
 
 [Since v3.0.0]
 
-Running Coach suggests meals, keeps your shopping list and kitchen stock, logs what you eat and computes its nutrients. The coach's stance is supportive: it encourages eating enough to fuel training and looks at long-term trends, not single days.
+Bob suggests meals, keeps your shopping list and kitchen stock, logs what you eat and computes its nutrients. The coach's stance is supportive: it encourages eating enough to fuel training and looks at long-term trends, not single days.
 
 ### Eat
 
@@ -34,7 +34,7 @@ When no meal is logged around a meal time ([`MEAL_CHECK_TIMES`](Configuration#me
 
 ### Nutrition
 
-Meals are stored with each food and its estimated weight, matched to the [ANSES Ciqual 2020](Integrations#ciqual) table bundled in [`running_coach/data`](https://github.com/Constantin-Hentgen/Running-Coach/tree/main/running_coach/data). The model only estimates portions; [`nutrition.py`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/running_coach/nutrition.py) computes energy, protein, carbs, fat, sugars, fiber and salt. `/nutrition` shows today and the 7-day average.
+Meals are stored with each food and its estimated weight, matched to the [ANSES Ciqual 2020](Integrations#ciqual) table bundled in [`bob/data`](https://github.com/Constantin-Hentgen/Bob/tree/main/bob/data). The model only estimates portions; [`nutrition.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/nutrition.py) computes energy, protein, carbs, fat, sugars, fiber and salt. `/nutrition` shows today and the 7-day average.
 
 **Note:** Weights outside 1–2000 g and foods not found in Ciqual are left out of the totals and reported back to the model.
 

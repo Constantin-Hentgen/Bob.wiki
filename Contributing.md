@@ -8,11 +8,11 @@ Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 These commands clone the repository, install the dependencies and run the bot locally:
 
 ```bash
-git clone https://github.com/Constantin-Hentgen/Running-Coach.git
-cd Running-Coach
+git clone https://github.com/Constantin-Hentgen/Bob.git
+cd Bob
 uv sync                                          # dependencies, pytest included
 set -a && . ./.env && set +a                     # load your configuration
-uv run uvicorn running_coach.app:app --reload    # run locally (state in ./data)
+uv run uvicorn bob.app:app --reload    # run locally (state in ./data)
 ```
 
 ### Tests
@@ -34,11 +34,11 @@ Tests need no API key and no network: Telegram, the language model, CalDAV, Dree
 
 ### Common tasks
 
-**Add an environment variable**: read it in `running_coach/config.py`, add it to `docker-compose.yml` and document it in `.env.example` (the tests fail otherwise), then in [Configuration](Configuration).
+**Add an environment variable**: read it in `bob/config.py`, add it to `docker-compose.yml` and document it in `.env.example` (the tests fail otherwise), then in [Configuration](Configuration).
 
-**Add a command**: add it to `COMMANDS` and `HELP_TEXT` in `running_coach/commands.py`, write the handler (usually in a `running_coach/handlers/` module) and map it in the handler table of `build_bot()` in `running_coach/bot.py`.
+**Add a command**: add it to `COMMANDS` and `HELP_TEXT` in `bob/commands.py`, write the handler (usually in a `bob/handlers/` module) and map it in the handler table of `build_bot()` in `bob/bot.py`.
 
-**Write a user-facing message**: wrap the French text in `_()` from `running_coach/i18n.py`, with named fields filled by `.format()` (no f-string inside `_()`), and add its English version to `running_coach/locales/en.py`:
+**Write a user-facing message**: wrap the French text in `_()` from `bob/i18n.py`, with named fields filled by `.format()` (no f-string inside `_()`), and add its English version to `bob/locales/en.py`:
 
 ```python
 from .i18n import _
@@ -48,7 +48,7 @@ await self._push(_("C'était déjà noté à {time} 👌").format(time=meal["tim
 
 The tests fail if a wrapped text has no translation, if the fields differ, or if `_` is used as a variable (write `for __, x in …`).
 
-**Add a language**: copy `running_coach/locales/en.py` to a new module, translate the values, register it in `CATALOGS` (`i18n.py`) and `LANGUAGES` (`config.py`), and add its day names, Whisper vocabulary and Wikibooks source.
+**Add a language**: copy `bob/locales/en.py` to a new module, translate the values, register it in `CATALOGS` (`i18n.py`) and `LANGUAGES` (`config.py`), and add its day names, Whisper vocabulary and Wikibooks source.
 
 **Rebuild the Ciqual table**: download the official Ciqual XML archive, unzip it, then run the build script on that folder:
 
@@ -64,4 +64,4 @@ python scripts/build_ciqual.py /path/to/unzipped/ciqual
 
 ### Releases
 
-Versions follow [Semantic Versioning](https://semver.org). Releases are prepared by release-please from the Conventional Commits on `main`: it opens a release pull request that updates `CHANGELOG.md` and the version; merging it tags the release. See [`CHANGELOG.md`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/CHANGELOG.md).
+Versions follow [Semantic Versioning](https://semver.org). Releases are prepared by release-please from the Conventional Commits on `main`: it opens a release pull request that updates `CHANGELOG.md` and the version; merging it tags the release. See [`CHANGELOG.md`](https://github.com/Constantin-Hentgen/Bob/blob/main/CHANGELOG.md).

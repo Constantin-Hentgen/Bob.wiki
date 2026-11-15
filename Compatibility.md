@@ -1,16 +1,16 @@
 Compatibility
 =============
 
-What each Running Coach release needs to run. The Docker image provides Python and every Python dependency; the external services below are yours to provide.
+What each Bob release needs to run. The Docker image provides Python and every Python dependency; the external services below are yours to provide.
 
 ### Python
 
-| Running Coach | Python |
+| Bob | Python |
 |---|---|
 | v3.0.0 | 3.12 or newer (the Docker image uses 3.13) |
 | v2.0.0 | 3.11 or newer |
 
-Dependencies are pinned in [`uv.lock`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/uv.lock) and installed with `uv sync --frozen` in the [Dockerfile](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/Dockerfile).
+Dependencies are pinned in [`uv.lock`](https://github.com/Constantin-Hentgen/Bob/blob/main/uv.lock) and installed with `uv sync --frozen` in the [Dockerfile](https://github.com/Constantin-Hentgen/Bob/blob/main/Dockerfile).
 
 **Note:** Running outside Docker needs [uv](https://docs.astral.sh/uv/) and a supported Python; see [Contributing](Contributing#dev-setup).
 

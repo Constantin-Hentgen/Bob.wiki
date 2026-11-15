@@ -81,4 +81,4 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 | `Mémoire illisible (…) — repart de zéro (fichier conservé : …corrupt-…)` | The state file was unreadable | The old file is kept next to it; restore it if you can repair it |
 | `Impossible d'écrire la mémoire` | The `/data` volume isn't writable or is full | Check the volume and disk space |
 
-Still stuck? [Open an issue](https://github.com/Constantin-Hentgen/Running-Coach/issues) with the relevant log lines (remove any secrets).
+Still stuck? [Open an issue](https://github.com/Constantin-Hentgen/Bob/issues) with the relevant log lines (remove any secrets).

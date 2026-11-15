@@ -1,16 +1,16 @@
-Running Coach
+Bob
 =============
 
-Running Coach is a self-hosted AI running coach you talk to on Telegram. The coach (Bob by default) plans your sessions in your own CalDAV calendar, uses your Dreeve training data and the weather, tracks what you eat, and remembers your preferences; he speaks French or English. The [README](https://github.com/Constantin-Hentgen/Running-Coach#readme) covers installation with Docker Compose; this wiki covers everything after that.
+Bob is a self-hosted AI running coach you talk to on Telegram [Renamed in v4.0.0, was Running Coach]. He plans your sessions in your own CalDAV calendar, uses your Dreeve training data and the weather, tracks what you eat, and remembers your preferences; he speaks French or English. The [README](https://github.com/Constantin-Hentgen/Bob#readme) covers installation with Docker Compose; this wiki covers everything after that.
 
-### Getting Running Coach running
+### Getting Bob running
 
 * [Compatibility](Compatibility) states which Python version and external services each release needs.
 * [Getting Started](Getting-Started) walks through setup mode, your chat ID and the first conversation.
 * [Configuration](Configuration) lists every environment variable, with its type and default.
 * [Deployment](Deployment) covers Docker Compose and Portainer, updates, backups and what is exposed.
 
-### Using Running Coach
+### Using Bob
 
 * [Commands](Commands) lists every Telegram command, its arguments and whether it calls the model.
 * [Coaching](Coaching) explains planning, proposals, goals, memory, debriefs, check-ins and the scheduled briefings.
@@ -21,7 +21,7 @@ Running Coach is a self-hosted AI running coach you talk to on Telegram. The coa
 ### When something goes wrong
 
 * [Error Messages](Error-Messages) explains each log line and bot message, what causes it and how to fix it.
-* [Known Limitations](Known-Limitations) lists what Running Coach does not do, or does only approximately.
+* [Known Limitations](Known-Limitations) lists what Bob does not do, or does only approximately.
 
 ### Internals
 

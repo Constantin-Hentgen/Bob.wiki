@@ -1,7 +1,7 @@
 Commands
 ========
 
-Every Telegram command, defined in [`commands.py`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/running_coach/commands.py). All of them appear in Telegram's `/` menu. Commands marked "no model call" answer instantly from your data and cost nothing.
+Every Telegram command, defined in [`commands.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/commands.py). All of them appear in Telegram's `/` menu. Commands marked "no model call" answer instantly from your data and cost nothing.
 
 You don't need commands to talk to the coach: any text or voice message is a request (see [Coaching](Coaching)).
 

@@ -1,16 +1,16 @@
 Deployment
 ==========
 
-How to run Running Coach on a server, with plain Docker Compose or as a Portainer stack. First-time setup is in the [README](https://github.com/Constantin-Hentgen/Running-Coach#installation) and [Getting Started](Getting-Started); every variable is in [Configuration](Configuration).
+How to run Bob on a server, with plain Docker Compose or as a Portainer stack. First-time setup is in the [README](https://github.com/Constantin-Hentgen/Bob#installation) and [Getting Started](Getting-Started); every variable is in [Configuration](Configuration).
 
 ### Docker Compose
 
-The repository's [docker-compose.yml](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/docker-compose.yml) defines one service, `running-coach`:
+The repository's [docker-compose.yml](https://github.com/Constantin-Hentgen/Bob/blob/main/docker-compose.yml) defines one service, `bob`:
 
 | Item | Value |
 |---|---|
-| Build | `build: .` (image built from the [Dockerfile](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/Dockerfile)) |
-| Container name | `running-coach` |
+| Build | `build: .` (image built from the [Dockerfile](https://github.com/Constantin-Hentgen/Bob/blob/main/Dockerfile)) |
+| Container name | `bob` |
 | Restart policy | `restart: unless-stopped` |
 | Port | `"${COACH_PORT:-18000}:8000"`: host port `18000` by default, container port `8000` |
 | Volume | `coach-data` mounted on `/data` |
@@ -26,16 +26,28 @@ docker compose logs -f         # follow the logs
 docker compose ps              # status, including the health check
 ```
 
+### Upgrading to v4.0.0 (renamed to Bob)
+
+[Since v4.0.0] The project and repository are called **Bob**, the Compose service and container are `bob`, and the app module is `bob.app`. The volume (`coach-data`) and the data inside it are unchanged. To upgrade an existing Portainer stack:
+
+1. Open the stack and set **Repository URL** to `https://github.com/Constantin-Hentgen/Bob` (the old URL still redirects, but update it anyway).
+2. Keep the **same stack name**, so the existing `<stack name>_coach-data` volume is reused.
+3. *Pull and redeploy*. Portainer removes the old `running-coach` container and starts `bob`.
+
+With plain Docker Compose: `git remote set-url origin https://github.com/Constantin-Hentgen/Bob.git`, `git pull`, then `docker compose up -d --build --remove-orphans` from the same directory (the directory name is the default project name, so do not rename it, or pass `-p <old name>`).
+
 ### Portainer (stack from the Git repository)
 
 1. Go to *Stacks → Add stack → Repository*.
-2. Set **Repository URL** to `https://github.com/Constantin-Hentgen/Running-Coach` (or your fork).
+2. Set **Repository URL** to `https://github.com/Constantin-Hentgen/Bob` (or your fork).
 3. Set **Repository reference** to `refs/heads/main`.
 4. Set **Compose path** to `docker-compose.yml`.
 5. Under **Environment variables**, switch to *Advanced mode* and paste the content of your `.env`, one `NAME=value` per line. The repository intentionally contains no `.env`.
 6. Click *Deploy the stack*.
 
 **Note:** Values must fit on a single line. The Portainer UI keeps surrounding quotes, which the coach strips, and empty or comment lines are ignored.
+
+**Warning:** Docker names the volume `<stack name>_coach-data`. Never rename the stack: a stack with a new name starts with an empty volume, so the coach forgets everything.
 
 **Note:** The first time, leave `TELEGRAM_CHAT_ID` empty, message the bot to get your ID, then add it to the stack variables and redeploy (see [Getting Started](Getting-Started#setup-mode)).
 
@@ -68,7 +80,7 @@ All persistent state is in the `coach-data` volume, mounted on `/data`:
 Only `coach_state.json` is worth backing up; the Whisper model is re-downloaded if missing. This command copies it out of the running container:
 
 ```bash
-docker cp running-coach:/data/coach_state.json ./coach_state.backup.json
+docker cp bob:/data/coach_state.json ./coach_state.backup.json
 ```
 
 To restore, copy the file back into the volume (for example with `docker cp` into a running container) and restart the container.

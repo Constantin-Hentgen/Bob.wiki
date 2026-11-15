@@ -1,7 +1,7 @@
 Privacy and Safeguards
 ======================
 
-Running Coach is self-hosted and single-user. This page lists what stays on your server, what is sent where, and the safeguards built into the code.
+Bob is self-hosted and single-user. This page lists what stays on your server, what is sent where, and the safeguards built into the code.
 
 ### What stays on your server
 

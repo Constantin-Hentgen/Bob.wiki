@@ -78,7 +78,7 @@ At [`WEEKLY_REVIEW_TIME`](Configuration#weekly-review-time), the code counts pla
 
 With [`GIPHY_API_KEY`](Configuration#giphy-api-key), Bob may send a GIF to open or close a conversation, at most one per session (a session ends after 90 minutes of silence), and never on a serious topic. `/meme` asks for one on purpose.
 
-[Since v3.3.0] GIFs are **iconic reaction memes**, the ones people actually send each other on Reddit, Twitter or Discord, not random clips. They come from a [curated catalogue](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/running_coach/memes.py). Each meme lists the situations it fits:
+[Since v3.3.0] GIFs are **iconic reaction memes**, the ones people actually send each other on Reddit, Twitter or Discord, not random clips. They come from a [curated catalogue](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/memes.py). Each meme lists the situations it fits:
 
 | Meme | Sent when |
 |---|---|

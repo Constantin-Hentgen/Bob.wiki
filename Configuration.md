@@ -1,7 +1,7 @@
 Configuration
 =============
 
-Running Coach is configured only through environment variables: a `.env` file next to [`docker-compose.yml`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/docker-compose.yml) for Docker Compose, or the stack variables in Portainer (see [Deployment](Deployment)). [`.env.example`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/.env.example) lists every variable with comments, and [`config.py`](https://github.com/Constantin-Hentgen/Running-Coach/blob/main/running_coach/config.py) is where they are read and validated.
+Bob is configured only through environment variables: a `.env` file next to [`docker-compose.yml`](https://github.com/Constantin-Hentgen/Bob/blob/main/docker-compose.yml) for Docker Compose, or the stack variables in Portainer (see [Deployment](Deployment)). [`.env.example`](https://github.com/Constantin-Hentgen/Bob/blob/main/.env.example) lists every variable with comments, and [`config.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/config.py) is where they are read and validated.
 
 Every value must fit on one line. Surrounding quotes are stripped and an empty value means "use the default". Options that take a time accept `off` (also `non`, `no`, `none`, `0`) to disable the feature. A malformed value stops the bot at startup with a message naming the variable (see [Error Messages](Error-Messages#startup)).
 
