@@ -5,7 +5,7 @@ How to run Bob on a server, with plain Docker Compose or as a Portainer stack. F
 
 ### Docker Compose
 
-The repository's [docker-compose.yml](https://github.com/Constantin-Hentgen/Bob/blob/main/docker-compose.yml) defines one service, `bob`:
+The repository's [docker-compose.yml](https://github.com/Constantin-Hentgen/Bob/blob/main/docker-compose.yml) defines the `bob` service below, plus the `remy` and `emile` services Bob relies on (see [Services](Services)):
 
 | Item | Value |
 |---|---|

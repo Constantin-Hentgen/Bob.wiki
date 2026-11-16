@@ -18,6 +18,7 @@
 
 **Internals**
 * [How It Works](How-It-Works)
+* [Services](Services)
 * [Integrations](Integrations)
 * [Privacy and Safeguards](Privacy-and-Safeguards)
 * [Contributing](Contributing)
