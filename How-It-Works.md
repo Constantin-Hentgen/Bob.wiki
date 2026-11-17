@@ -16,9 +16,12 @@ flowchart LR
     AGENT -- tools --> TOOLS[tools.py]
     TOOLS --> CAL[(CalDAV server)]
     TOOLS --> STATE[(coach_state.json)]
-    TOOLS --> EXT[(Wikibooks · GIPHY)]
+    TOOLS --> EXT[(GIPHY)]
     AGENT -- MCP tools --> DRV[(Dreeve, read-only)]
-    H --> ROUTES[routes.py] --> BR[(BRouter · OSM tiles)]
+    TOOLS & H --> SVC[services/]
+    SVC --> REMY[(Remy<br/>nutrition)]
+    SVC --> EMILE[(Emile<br/>groceries)]
+    SVC --> DORA[(Dora<br/>loops)] --> BR[(BRouter)]
 ```
 
 ### Modules
@@ -35,13 +38,12 @@ flowchart LR
 | `handlers/info.py` | Instant commands, `/routes`, `/newroute`, `/meme` |
 | `agent.py` | System prompt, context gathering, tool loop, timeouts, corrective retries |
 | `tools.py` | Tools exposed to the model, action ledger, failure report |
-| `memory.py` | Persistent state (memory, goals, proposals, history, stock, food log, profile…) |
+| `memory.py` | Persistent state (memory, goals, proposals, history, check-ins…) |
+| `services/` | One module per sibling service (`remy`, `emile`, `dora`): typed client, one error model, status for `/health`. See [Services](Services) |
 | `calendar_store.py` | CalDAV access; every write read back by UID |
 | `dreeve.py` / `dreeve_mcp.py` | Dreeve REST context and run detection / on-demand MCP tools |
 | `weather.py` / `weather_alerts.py` | Open-Meteo forecasts per place / hazard detection on session slots |
-| `nutrition.py` | Ciqual food search, nutrients, energy balance, daily anomalies |
-| `recipes.py` | Wikibooks recipe search (cached, back-off) |
-| `routes.py` | Loop search with BRouter, GPX and map rendering |
+| `nutrition.py` | Bob's view of Remy: meals in Bob's format, the day's snapshot, French texts for the coach |
 | `coaching.py` | Code-computed coaching data: goal countdowns, check-ins, planned vs done, meal variety |
 | `commands.py` | Command list, help text, instant replies, prompts |
 | `config.py` | Reads and validates every environment variable |

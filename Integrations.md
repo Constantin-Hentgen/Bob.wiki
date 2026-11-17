@@ -7,13 +7,13 @@ Every external service, what it's used for and how it's configured.
 |---|---|---|---|
 | Language model (Anthropic or OpenAI-compatible) | The coach itself | API key, or a local server | `LLM_*` |
 | Telegram | Chat, buttons, voice notes | Bot token, long polling | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
-| CalDAV server | Training plan, shopping event | Read and write | `CALDAV_*` |
+| CalDAV server | Training plan | Read and write | `CALDAV_*` |
 | Dreeve REST | Load, run history, new runs | Read-only | `DREEVE_URL`, `DREEVE_API_KEY` |
 | Dreeve MCP | Laps, splits, zones, records… on demand | Read-only | `DREEVE_MCP_KEY`, `DREEVE_MCP_URL` |
 | Open-Meteo | Forecasts per training place | No key | `WEATHER_LOCATIONS`, `WEATHER_API_URL` |
-| Ciqual (ANSES) | Nutrients of foods | Bundled file | — |
-| Wikibooks | Base recipes for `/eat` | Public API, no key | — |
-| BRouter + OpenStreetMap | Running loops and maps | Public services, no key | `WEATHER_LOCATIONS` |
+| Remy | Meal log, foods and nutrients (Ciqual), profile, needs, recaps | Same stack, API key | `REMY_API_KEY` |
+| Emile | Shopping list, stock, boxes, recipes (Wikibooks), shopping calendar | Same stack, API key | `EMILE_API_KEY` |
+| Dora | Running loops, maps and GPX (BRouter, OpenStreetMap) | Same stack, no key | `DORA_URL` |
 | GIPHY | Occasional GIFs, `/meme` | API key | `GIPHY_API_KEY` |
 | faster-whisper | Voice transcription | Local | `WHISPER_MODEL` |
 
@@ -23,7 +23,7 @@ Every external service, what it's used for and how it's configured.
 
 ### CalDAV
 
-Give the coach a calendar **dedicated to running** on any CalDAV server (`CALDAV_URL`, the full calendar URL). It identifies events by UID, never by title, reads every write back, and refuses to touch past events. An optional separate shopping calendar (`CALDAV_SHOPPING_URL`) receives one event per shopping list, with the checklist in its description; the coach only replaces its own upcoming list there.
+Give the coach a calendar **dedicated to running** on any CalDAV server (`CALDAV_URL`, the full calendar URL). It identifies events by UID, never by title, reads every write back, and refuses to touch past events. [Changed in v6.0.0] The shopping calendar is no longer written by Bob: [Emile](Services#emile) writes it.
 
 ### Dreeve
 
@@ -36,19 +36,13 @@ Two read-only channels:
 
 One request covers all places in `WEATHER_LOCATIONS`: daily forecasts for the coach, hourly ones for weather alerts.
 
-### Ciqual
+### Remy, Emile and Dora
 
-The ANSES Ciqual 2020 food composition table (2,298 foods: energy, protein, carbs, fat, sugars, fiber, salt per 100 g) is bundled as `bob/data/ciqual_2020.csv` and can be rebuilt from the official XML with `scripts/build_ciqual.py`. The model breaks meals into foods with weights; the code computes the nutrients.
+[Since v6.0.0] Nutrition, groceries and routes are three services in the same stack. Each has its own repository, wiki and releases; Bob talks to them with their typed clients. See [Services](Services).
 
-Attribution: Anses. 2020. Table de composition nutritionnelle des aliments Ciqual. [ciqual.anses.fr](https://ciqual.anses.fr), Licence Ouverte / Open Licence.
-
-### Wikibooks
-
-`/eat` looks up base recipes in the Wikibooks cookbook of the bot's language (*Livre de cuisine* on fr.wikibooks.org or *Cookbook* on en.wikibooks.org, CC BY-SA) through the MediaWiki API: only the dish name is sent. Results are cached for a day; after a rate-limit response the lookups pause for 10 minutes. Recipe text is treated as data, never as instructions.
-
-### BRouter and OpenStreetMap
-
-`/routes` builds loops with [BRouter](https://brouter.de) (hiking profile, which prefers paths and quiet streets) and draws the map with OpenStreetMap tiles. The start point (your home or work coordinates) and the loop waypoints are sent to BRouter. A place given in free text is geocoded with [Nominatim](https://nominatim.openstreetmap.org) [Since v3.1.0]. Map data © OpenStreetMap contributors (ODbL).
+- **Remy** looks foods up in the ANSES Ciqual 2020 table and computes nutrients, needs and recaps. Attribution: Anses. 2020. Table de composition nutritionnelle des aliments Ciqual. [ciqual.anses.fr](https://ciqual.anses.fr), Licence Ouverte / Open Licence.
+- **Emile** searches base recipes in the Wikibooks cookbook (CC BY-SA), sending only the dish name; recipe text is treated as data, never as instructions.
+- **Dora** routes loops with its own BRouter and draws maps with OpenStreetMap tiles. Map data © OpenStreetMap contributors (ODbL).
 
 ### GIPHY
 

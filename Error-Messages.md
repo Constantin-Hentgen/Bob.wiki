@@ -17,7 +17,6 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 | The container stops with `… doit être au format HH:MM ou « off »` | A time setting is malformed | Use `08:00` or `off` (see [Configuration](Configuration#training-places) for the formats) |
 | `… doit être un entier` / `… doit être un nombre` | A numeric setting contains text | Fix the value |
 | `WEATHER_LOCATIONS : « … » doit être au format « Nom: latitude, longitude »` | Malformed places | `Maison: 48.85, 2.35 \| Travail: 48.89, 2.24` |
-| `[CONFIG] CALDAV_SHOPPING_URL est l'agenda d'entraînement` | Shopping and training calendars are the same | Use a separate calendar, or leave it empty |
 | `ValueError: LLM_PROVIDER='…' inconnu` | Unknown model provider | Use one of the [listed providers](Configuration#model-provider), or `openai-compatible` with `LLM_BASE_URL` |
 | Portainer: `invalid environment variable: =` (Docker message) | A value spread over several lines, or an empty row | Keep every value on one line |
 | A new variable from `.env.example` has no effect | It isn't passed by your `docker-compose.yml` | Update the repository (*Pull and redeploy*) |
@@ -49,7 +48,6 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 | `[CALDAV] Échec de connexion à l'agenda` | `CALDAV_URL` points to the server root, or wrong credentials | Use the **calendar** URL (with its ID) |
 | « ⚠️ J'ai pas réussi à … dans ton agenda. On réessaie ? » | A write failed or didn't read back correctly | Check the calendar and the logs, then ask again |
 | « ⚠️ Attention, en vrai rien n'a changé dans ton agenda. » | The coach claimed a change without making it | Ask again; nothing was modified |
-| « ⚠️ J'ai pas réussi à mettre ta liste de courses dans l'agenda courses. » | Shopping calendar write failed | Check `CALDAV_SHOPPING_URL` (full calendar URL) |
 | Sessions are one hour off | Time zone | Check `COACH_TZ` |
 
 ### Dreeve and weather
@@ -67,12 +65,16 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 | Symptom | Cause | Fix |
 |---|---|---|
 | « Il me faut tes lieux (WEATHER_LOCATIONS…) » on `/routes` | No places configured | Set `WEATHER_LOCATIONS` |
-| « J'ai pas réussi à tracer de boucle là » | BRouter unreachable or no route found | Retry later, or try another distance |
+| « J'ai pas réussi à tracer de boucle là » | Dora or its BRouter down (first start: tiles still downloading), or no route found | Check `/health` and `docker logs dora`; retry, or try another distance |
+| « Le journal des repas ne répond pas, rien n'a été noté » | Remy unreachable | `/health` → `services.remy`; `docker logs remy` |
+| « La cuisine ne répond pas, rien n'a changé » / « 🛒 La cuisine (courses et stock) ne répond pas » | Emile unreachable | `/health` → `services.emile`; `docker logs emile` |
+| « ⚠️ Repas noté, mais le stock n'a pas pu être mis à jour » | Meal saved in Remy, Emile down | Tell the coach what you used once Emile is back |
+| `[REMY] Remy : …` / `[EMILE] …` / `[DORA] …` at startup | Wrong key (`Unauthorized`) or service not started | Check the key; see [Services](Services) |
 | « Pour les mèmes, il me faut une clé GIPHY » | `GIPHY_API_KEY` empty | Add a free key |
 | « 🎙️ Les messages vocaux sont désactivés » | `WHISPER_MODEL=off` | Set a model, e.g. `small` |
 | « 🎙️ Vocal trop long » | Voice note over 5 minutes | Send a shorter one |
 | First voice note is slow | The Whisper model is downloaded once (`[VOIX] Chargement du modèle Whisper …`) | Wait; it's kept in memory afterwards |
-| Recipes have no 📖 source link | Wikibooks had no close match or was unreachable (`Wikibooks indisponible`) | Nothing to do: the coach writes the recipe itself |
+| Recipes have no 📖 source link | Emile found no close Wikibooks recipe | Nothing to do: the coach writes the recipe itself |
 
 ### State file
 

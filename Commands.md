@@ -115,7 +115,7 @@ What is in your kitchen stock, with how long ago each item was bought and, for f
 
 [Since v3.0.0]
 
-Today's meals and nutrients, today's needs vs intake, and the average of the last 7 well-logged days. Computed from the Ciqual table. See [Meals and Nutrition](Meals-and-Nutrition#nutrition).
+Today's meals and nutrients, today's needs vs intake, and the average of the last 7 well-logged days. Computed by Remy from the Ciqual table. See [Meals and Nutrition](Meals-and-Nutrition#nutrition).
 
 ### /routes
 

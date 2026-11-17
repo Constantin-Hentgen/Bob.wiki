@@ -3,7 +3,7 @@ Meals and Nutrition
 
 [Since v3.0.0]
 
-Bob suggests meals, keeps your shopping list and kitchen stock, logs what you eat and computes its nutrients. The coach's stance is supportive: it encourages eating enough to fuel training and looks at long-term trends, not single days.
+Bob suggests meals, keeps your shopping list and kitchen stock, logs what you eat and computes its nutrients. [Changed in v6.0.0] The meal log, profile and nutrients live in [Remy](Services#remy), the shopping list, stock and recipes in [Emile](Services#emile); Bob keeps the conversation and the buttons. When one of them doesn't answer, the coach says so and nothing is shown as saved. The coach's stance is supportive: it encourages eating enough to fuel training and looks at long-term trends, not single days.
 
 ### Eat
 
@@ -13,15 +13,15 @@ Bob suggests meals, keeps your shopping list and kitchen stock, logs what you ea
 * Asking `/eat` again within two hours shows the same options, with « 🔄 Autre chose » for new ones.
 * After [`SHOP_LAST_CALL`](Configuration#shop-last-call) and before 07:00, dishes only use what's in stock.
 * Automatic suggestions are skipped when the meal is eaten elsewhere (e.g. lunch on office days, from the coach's memory and calendar), already logged, or just asked with `/eat`.
-* Recipes are based on the Wikibooks cookbook in the bot's language (*Livre de cuisine* or *Cookbook*) when a close recipe exists, and end with a 📖 link to it.
+* Recipes are based on the Wikibooks cookbook (found by Emile) when a close recipe exists, and end with a 📖 link to it.
 
 ### Shopping list
 
-`/shopping` builds a list for the coming days from your goals, your sessions and your stock, with the days it covers and an estimated cost. It arrives as a checklist grouped by aisle: tap an item when it's in the basket, « 🧹 Tout décocher » resets it. Edit it in chat (« enlève le poisson », « j'ai déjà les bananes »). With [`CALDAV_SHOPPING_URL`](Configuration#shopping-calendar-url), the list is also one event in your shopping calendar, kept in sync. `/recipes` gives meal-prep recipes for it, planned around your [`MEAL_BOXES`](Configuration#meal-prep-boxes).
+`/shopping` builds a list for the coming days from your goals, your sessions and your stock, with the days it covers and an estimated cost. It arrives as a checklist grouped by aisle: tap an item when it's in the basket, « 🧹 Tout décocher » resets it. Edit it in chat (« enlève le poisson », « j'ai déjà les bananes »). With a shopping calendar registered in Emile ([Services](Services#shopping-calendar)), the list is also one event in that calendar, kept in sync by Emile. `/recipes` gives meal-prep recipes for it, planned around your free meal-prep boxes (the number set in Emile).
 
 ### Stock
 
-Ticked items enter the stock; tell the coach what you buy, finish or cook and he updates it. Fresh items get a keep-by date; at [`PANTRY_CHECK_TIME`](Configuration#keep-by-check-time), items that reached it come with « ✅ » (still there, date pushed back) and « 🗑️ Fini » buttons. Items left unanswered for 3 days leave the stock. `/stock` shows it.
+Ticked items enter the stock; tell the coach what you buy, finish or cook and he updates it (« j'ai racheté 1 kg de riz » adds to what is there [Since v6.0.0]). Fresh items get a keep-by date; at [`PANTRY_CHECK_TIME`](Configuration#keep-by-check-time), items that reached it come with « ✅ » (still there, date pushed back) and « 🗑️ Fini » buttons. Items left unanswered for 3 days leave the stock. `/stock` shows it.
 
 ### Food log
 
@@ -34,7 +34,7 @@ When no meal is logged around a meal time ([`MEAL_CHECK_TIMES`](Configuration#me
 
 ### Nutrition
 
-Meals are stored with each food and its estimated weight, matched to the [ANSES Ciqual 2020](Integrations#ciqual) table bundled in [`bob/data`](https://github.com/Constantin-Hentgen/Bob/tree/main/bob/data). The model only estimates portions; [`nutrition.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/nutrition.py) computes energy, protein, carbs, fat, sugars, fiber and salt. `/nutrition` shows today and the 7-day average.
+Meals are stored in Remy with each food and its estimated weight, matched to the ANSES Ciqual 2020 table. The model only estimates portions; Remy computes energy, protein, carbs, fat, sugars, fiber and salt. `/nutrition` shows today and the 7-day average.
 
 **Note:** Weights outside 1–2000 g and foods not found in Ciqual are left out of the totals and reported back to the model.
 

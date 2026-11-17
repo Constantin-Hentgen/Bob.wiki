@@ -8,7 +8,7 @@ What Bob does not do, or does only approximately. Most of these are design choic
 The coach speaks French or English ([`BOT_LANGUAGE`](Configuration#bot-language)) [Changed in v3.2.0]. In English:
 
 * Dates are written day/month (`Sun 15/11`) and prices in euros.
-* Food lookups go through the French Ciqual table: the coach translates food names, so an unusual dish may match a less precise entry.
+* Food lookups go through the French Ciqual table (in Remy): the coach translates food names, so an unusual dish may match a less precise entry.
 * Log lines, memory categories and Telegram command aliases (`/nutri`, `/parcours`) stay in French.
 
 Adding a language means translating `bob/locales/en.py` into a new module; see [Contributing](Contributing#common-tasks).
@@ -37,15 +37,15 @@ The coach is a language model. The code checks what it can (calendar writes are 
 
 ### Nutrition estimates
 
-Nutrients are computed from the Ciqual table, but portions are the model's estimates, and foods not found in Ciqual are left out of the totals. Energy needs (Mifflin-St Jeor × 1.4 plus run calories) are an estimate. See [Meals and Nutrition](Meals-and-Nutrition#nutrition).
+Nutrients are computed by Remy from the Ciqual table, but portions are the model's estimates, and foods not found in Ciqual are left out of the totals. Energy needs (Mifflin-St Jeor × 1.4 plus run calories) are an estimate. See [Meals and Nutrition](Meals-and-Nutrition#nutrition).
 
 ### Recipes
 
-Wikibooks matches are approximate: the coach only uses a recipe when it fits, otherwise writes its own. After a rate-limit response, lookups pause for 10 minutes.
+Wikibooks matches (found by Emile) are approximate: the coach only uses a recipe when it fits, otherwise writes its own.
 
 ### Routes
 
-Loops depend on the public brouter.de service and are built from a simple shape (place → two points → place), so some areas give few good options. Crossings are counted from what OpenStreetMap maps (pedestrian crossings, traffic lights), and "community-validated" means waymarked hiking routes in OpenStreetMap: no popularity data (such as heatmaps) is used, because none is open. "Never run" is judged on a grid of about 30 m from your Dreeve tracks. See [Running Routes](Running-Routes).
+Loops are traced by Dora on its own BRouter, whose map data is refreshed monthly (see [Services](Services#dora)). Some areas give few good options. Crossings are counted from what OpenStreetMap maps (pedestrian crossings, traffic lights), and "community-validated" means waymarked hiking routes in OpenStreetMap: no popularity data (such as heatmaps) is used, because none is open. "Never run" is judged by Dora from your Dreeve tracks. See [Running Routes](Running-Routes).
 
 ### Timeouts
 

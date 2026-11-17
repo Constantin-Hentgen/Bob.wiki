@@ -174,7 +174,7 @@ Coach
 
 Language the coach speaks: his replies, the help and the `/` command menu, buttons, weather forecast and alerts, recaps, route captions, day names and number formats. Voice messages are transcribed in this language, and recipes come from the matching Wikibooks cookbook. An unsupported value falls back to French with an error in the logs. E.g., `BOT_LANGUAGE=en`.
 
-**Note:** The coach's internal instructions stay in French in both languages, and the [Ciqual](Integrations#ciqual) food table only has French names: the coach searches it in French and answers in your language. See [Known Limitations](Known-Limitations#languages).
+**Note:** The coach's internal instructions stay in French in both languages, and the Ciqual food table used by [Remy](Services#remy) has French names: the coach searches it in French and answers in your language. See [Known Limitations](Known-Limitations#languages).
 
 ### Conversation Model
 
@@ -241,13 +241,7 @@ Calendar and Shopping
 
 ### Shopping Calendar URL
 
-[Since v3.0.0]
-
-* `CALDAV_SHOPPING_URL=...`
-
-**Type:** URL, or `off`. **Default:** empty (disabled).
-
-Full URL of a separate shopping calendar. `/shopping` then also saves the list as one event at your shopping time, with the checklist in its description, kept in sync with the Telegram checklist. Same server and credentials as the training calendar. Ignored (with an error log) if it equals `CALDAV_URL`. See [Meals and Nutrition](Meals-and-Nutrition#shopping-list). E.g., `CALDAV_SHOPPING_URL=https://cloud.example.com/remote.php/dav/calendars/me/shopping/`.
+[Removed in v6.0.0] The shopping calendar is registered once in Emile, which keeps the event up to date: see [Services](Services#shopping-calendar). `CALDAV_SHOPPING_URL`, `RADICALE_SHOPPING_URL` and `RADICALE_TASKS_URL` are no longer read.
 
 ### Old Names
 
@@ -265,7 +259,6 @@ Each old name is still read when its new name is empty.
 | `RADICALE_URL` | [`CALDAV_URL`](#training-calendar-url) |
 | `RADICALE_USER` | [`CALDAV_USER`](#caldav-user) |
 | `RADICALE_PASS` | [`CALDAV_PASS`](#caldav-password) |
-| `RADICALE_SHOPPING_URL`, `RADICALE_TASKS_URL` | [`CALDAV_SHOPPING_URL`](#shopping-calendar-url) |
 
 ### Planning Horizon
 
@@ -535,11 +528,7 @@ Meals
 
 [Since v3.0.0]
 
-* `MEAL_BOXES=...`
-
-**Type:** integer, minimum 1. **Default:** `3`.
-
-Number of meal-prep boxes you own: batch cooking never plans more than the free ones. E.g., `MEAL_BOXES=5`.
+[Removed in v6.0.0] The number of boxes is set in Emile (`emile setup … --boxes 5`, or `PATCH /v1/household`): see [Services](Services). `MEAL_BOXES` is no longer read.
 
 ### Shop Last Call
 
@@ -599,7 +588,7 @@ Directory of the state file and the Whisper model. Fixed to `/data` by `docker-c
 
 **Type:** integer (seconds). **Default:** `8`.
 
-Timeout of outgoing HTTP calls (Dreeve, weather, GIPHY, Wikibooks). E.g., `HTTP_TIMEOUT=15`.
+Timeout of outgoing HTTP calls (Dreeve, weather, GIPHY, Remy, Emile). E.g., `HTTP_TIMEOUT=15`.
 
 ### Log Level
 
