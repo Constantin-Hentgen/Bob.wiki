@@ -8,8 +8,7 @@ What Bob does not do, or does only approximately. Most of these are design choic
 The coach speaks French or English ([`BOT_LANGUAGE`](Configuration#bot-language)) [Changed in v3.2.0]. In English:
 
 * Dates are written day/month (`Sun 15/11`) and prices in euros.
-* Food lookups go through the French Ciqual table (in Remy): the coach translates food names, so an unusual dish may match a less precise entry.
-* Log lines, memory categories and Telegram command aliases (`/nutri`, `/parcours`) stay in French.
+* Log lines, memory categories and Telegram command aliases (`/parcours`) stay in French.
 
 Adding a language means translating `bob/locales/en.py` into a new module; see [Contributing](Contributing#common-tasks).
 
@@ -27,17 +26,13 @@ Recurring events (RRULE) are not expanded: only the master event is read, at its
 
 ### Missed schedules
 
-Scheduled jobs that are missed while the bot is down run late only within a grace period (one hour for the daily and weekly jobs, 30 minutes for meal questions, 15 minutes for meal suggestions); older ones are skipped. A meal question postponed after you picked a dish is lost if the bot restarts in the meantime.
+Scheduled jobs that are missed while the bot is down run late only within a grace period (one hour for the daily and weekly jobs); older ones are skipped.
 
 ### Model behaviour
 
 The coach is a language model. The code checks what it can (calendar writes are read back, failures are reported by the code, a claimed calendar change without a write gets a warning, replies that dodge, are empty or too long are retried), but its advice is not verified.
 
 **Note:** It is not medical advice. Pain and injuries are taken into account in planning, but see a professional.
-
-### Nutrition estimates
-
-Nutrients are computed by Remy from the Ciqual table, but portions are the model's estimates, and foods not found in Ciqual are left out of the totals. Energy needs (Mifflin-St Jeor × 1.4 plus run calories) are an estimate. See [Meals and Nutrition](Meals-and-Nutrition#nutrition).
 
 ### Recipes
 

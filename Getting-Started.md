@@ -19,7 +19,7 @@ Then set the ID and restart. With Docker Compose:
 docker compose up -d
 ```
 
-**Note:** No scheduled message (briefing, debriefs, alerts, meal questions) is sent until `TELEGRAM_CHAT_ID` is set.
+**Note:** No scheduled message (briefing, debriefs, alerts) is sent until `TELEGRAM_CHAT_ID` is set.
 
 ### Checking the services
 
@@ -54,4 +54,4 @@ Tell the coach about yourself (in French, or in English with [`BOT_LANGUAGE=en`]
 Semi de Paris le 7 mars, je vise 1h45. Je suis au bureau le lundi et le jeudi, je cours avant 8h.
 ```
 
-To get your energy balance, also tell him your weight, height, birth year and sex once (see [Meals and Nutrition](Meals-and-Nutrition#energy-balance)). Then list the commands with `/help` or read [Commands](Commands).
+Then list the commands with `/help` or read [Commands](Commands).

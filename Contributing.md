@@ -43,14 +43,14 @@ Tests need no API key and no network: Telegram, the language model, CalDAV, Dree
 ```python
 from .i18n import _
 
-await self._push(_("C'était déjà noté à {time} 👌").format(time=meal["time"]))
+parts.append(_("FC moy {hr}").format(hr=a["averageHeartRate"]))
 ```
 
 The tests fail if a wrapped text has no translation, if the fields differ, or if `_` is used as a variable (write `for __, x in …`).
 
 **Add a language**: copy `bob/locales/en.py` to a new module, translate the values, register it in `CATALOGS` (`i18n.py`) and `LANGUAGES` (`config.py`), and add its day names and Whisper vocabulary.
 
-**Change nutrition, groceries or routes**: these live in [Remy, Emile and Dora](Services), each in its own repository. For a bug or a missing feature, open an issue there rather than working around it in Bob; Bob's side stays a thin layer (wording, Telegram buttons).
+**Change groceries or routes**: these live in [Emile and Dora](Services), each in its own repository. For a bug or a missing feature, open an issue there rather than working around it in Bob; Bob's side stays a thin layer (wording, Telegram buttons).
 
 ### Pull requests
 

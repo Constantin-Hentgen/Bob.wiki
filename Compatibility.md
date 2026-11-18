@@ -25,7 +25,7 @@ Dependencies are pinned in [`uv.lock`](https://github.com/Constantin-Hentgen/Bob
 * **Dreeve**: REST API (`/api/v1`, key `drv_…`) and MCP over streamable HTTP (key `drvm_…`). Without it, there is no training load, run history or debrief.
 * **Open-Meteo**: no key needed, enabled by [`WEATHER_LOCATIONS`](Configuration#training-places).
 * **GIPHY**: an API key for GIFs and `/meme`.
-* **Sibling services in the same stack** [Since v6.0.0]: Remy, Emile and Dora, at the versions pinned in `docker-compose.yml` (see [Services](Services)).
+* **Sibling services in the same stack** [Since v6.0.0]: Emile and Dora [Changed in v7.0.0: no more Remy], at the versions pinned in `docker-compose.yml` (see [Services](Services)).
 * **Public services used without configuration** (through the services): nominatim.openstreetmap.org and tile.openstreetmap.org by Dora, fr.wikibooks.org or en.wikibooks.org by Emile.
 
 ### Language

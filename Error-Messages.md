@@ -66,10 +66,8 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 |---|---|---|
 | « Il me faut tes lieux (WEATHER_LOCATIONS…) » on `/routes` | No places configured | Set `WEATHER_LOCATIONS` |
 | « J'ai pas réussi à tracer de boucle là » | Dora or its BRouter down (first start: tiles still downloading), or no route found | Check `/health` and `docker logs dora`; retry, or try another distance |
-| « Le journal des repas ne répond pas, rien n'a été noté » | Remy unreachable | `/health` → `services.remy`; `docker logs remy` |
-| « La cuisine ne répond pas, rien n'a changé » / « 🛒 La cuisine (courses et stock) ne répond pas » | Emile unreachable | `/health` → `services.emile`; `docker logs emile` |
-| « ⚠️ Repas noté, mais le stock n'a pas pu être mis à jour » | Meal saved in Remy, Emile down | Tell the coach what you used once Emile is back |
-| `[REMY] Remy : …` / `[EMILE] …` / `[DORA] …` at startup | Wrong key (`Unauthorized`) or service not started | Check the key; see [Services](Services) |
+| « La cuisine ne répond pas, rien n'a changé » / « 🛒 La liste de courses ne répond pas » | Emile unreachable | `/health` → `services.emile`; `docker logs emile` |
+| `[EMILE] …` / `[DORA] …` at startup | Wrong key (`Unauthorized`) or service not started | Check the key; see [Services](Services) |
 | « Pour les mèmes, il me faut une clé GIPHY » | `GIPHY_API_KEY` empty | Add a free key |
 | « 🎙️ Les messages vocaux sont désactivés » | `WHISPER_MODEL=off` | Set a model, e.g. `small` |
 | « 🎙️ Vocal trop long » | Voice note over 5 minutes | Send a shorter one |

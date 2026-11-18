@@ -1,12 +1,11 @@
 Services
 ========
 
-[Since v5.1.0] [Changed in v6.0.0: Bob uses all three] Bob's nutrition, groceries and routes run as three small services **in the same stack**, each with its own repository, releases and storage:
+[Since v5.1.0] [Changed in v7.0.0: Bob uses two] Bob's groceries and routes run as small services **in the same stack**, each with its own repository, releases and storage. [Removed in v7.0.0] Bob no longer uses Remy (nutrition): see [Leaving Remy](#leaving-remy).
 
 | Service | Does | In Bob since |
 |---|---|---|
-| [Remy](https://github.com/Constantin-Hentgen/Remy) | food lookup (Ciqual), meal log, profile, energy needs, daily and weekly balance, meal checks | v6.0.0 (replaces `nutrition.py`'s tables and the meal parts of the state file) |
-| [Emile](https://github.com/Constantin-Hentgen/Emile) | shopping list, kitchen stock, meal-prep boxes, recipe search, the shopping calendar | v6.0.0 (replaces `recipes.py`, the shopping and stock parts of the state file, the shopping calendar code) |
+| [Emile](https://github.com/Constantin-Hentgen/Emile) | shopping list, meal-prep box count, recipe search, the shopping calendar | v6.0.0 (replaces `recipes.py`, the shopping and stock parts of the state file, the shopping calendar code) |
 | [Dora](https://github.com/Constantin-Hentgen/Dora) | running loops on its own BRouter and OpenStreetMap, captions, GPX and map images | v6.0.0 (replaces `routes.py`) |
 
 Bob keeps the language model, the conversation, Telegram and its buttons, the training calendar, Dreeve and the weather. The services hold no language model: they store data and apply rules, and Bob decides what to say.
@@ -14,27 +13,30 @@ Bob keeps the language model, the conversation, Telegram and its buttons, the tr
 ### How Bob talks to them
 
 ```
-Telegram ─ bob ──┬── remy   (http://remy:8000,  volume remy-data)
-                 ├── emile  (http://emile:8000, volume emile-data) ── your shopping calendar (CalDAV)
+Telegram ─ bob ──┬── emile  (http://emile:8000, volume emile-data) ── your shopping calendar (CalDAV)
                  └── dora   (http://dora:8000) ── brouter (volume dora-segments)
 ```
 
 - **Private.** No service publishes a port: only `bob` reaches them, by service name, on the stack's network.
-- **Pinned.** Each service is pinned to an exact version in `docker-compose.yml` (an image for Remy and Emile; a Git tag that the stack builds for Dora and BRouter), and Bob uses the typed Python client of that same release (`pyproject.toml`). A test fails if the two drift apart, and a CI job starts the real services and checks Bob's calls against them.
-- **Keys.** Bob authenticates with `REMY_API_KEY` and `EMILE_API_KEY`. Without a key, Bob does not use that service. Dora needs no key.
-- **Honest failures.** When a service is down, Bob says so and never claims that something was saved: a button answers « … ne répond pas, rien n'a changé », a meal button keeps working for a retry, and the coach sees « INDISPONIBLE » instead of stale data. A meal already saved in Remy is never lost when Emile is down: the coach says the stock wasn't updated.
+- **Pinned.** Each service is pinned to an exact version in `docker-compose.yml` (an image for Emile; a Git tag that the stack builds for Dora and BRouter), and Bob uses the typed Python client of that same release (`pyproject.toml`). A test fails if the two drift apart, and a CI job starts the real services and checks Bob's calls against them.
+- **Keys.** Bob authenticates with `EMILE_API_KEY`. Without it, Bob does not use Emile. Dora needs no key.
+- **Honest failures.** When a service is down, Bob says so and never claims that something was saved: a button answers « … ne répond pas, rien n'a changé », and the coach sees « INDISPONIBLE » instead of stale data.
 
 `/health` lists each configured service with the result of its last call:
 
 ```json
-"services": {"remy": {"ok": true, "error": null, "at": "2026-11-17T08:00:03+00:00"}, "emile": {…}, "dora": {…}}
+"services": {"emile": {"ok": true, "error": null, "at": "2026-11-17T08:00:03+00:00"}, "dora": {…}}
 ```
 
-At startup, the logs show one line per service: `[REMY] OK (http://remy:8000) : profil renseigné`, `[EMILE] OK … : foyer « Home »`, `[DORA] OK … : v0.6.0, BRouter joignable`, or the error.
+At startup, the logs show one line per service: `[EMILE] OK (http://emile:8000) : foyer « Home »`, `[DORA] OK … : v0.6.0, BRouter joignable`, or the error.
+
+### Leaving Remy
+
+[Since v7.0.0] Bob keeps only the shopping list: no meal log, `/eat`, `/nutrition`, meal questions or stock. Pulling and redeploying the stack (with *Prune services* on) removes the `remy` container; its volume `<stack name>_remy-data` stays, untouched, with the meal history. You can delete `REMY_API_KEY`, `REMY_URL`, `REMY_ADMIN_KEY` and the [removed food settings](Configuration#removed-food-settings) from the stack variables. To delete the history too, remove the volume in Portainer (*Volumes*).
 
 ### Moving to v6.0.0
 
-Do this once, in this order. Your old data stays in `coach_state.json`, untouched: it is the backup.
+[Only for v6.x; from v7.0.0 skip the Remy steps.] Do this once, in this order. Your old data stays in `coach_state.json`, untouched: it is the backup.
 
 1. **Accounts and keys** (if not done with v5.1.0). In Portainer, open each container's console (or use `docker exec` on the host):
 
@@ -77,23 +79,17 @@ Do this once, in this order. Your old data stays in `coach_state.json`, untouche
 
 | Variable | Read by | Meaning |
 |---|---|---|
-| `REMY_API_KEY` | bob | Bob's key at Remy. Empty: Remy is not used. |
 | `EMILE_API_KEY` | bob | Bob's key at Emile. Empty: Emile is not used. |
-| `REMY_URL`, `EMILE_URL`, `DORA_URL` | bob | Only if a service runs elsewhere. Defaults: `http://remy:8000`, `http://emile:8000`, `http://dora:8000`. |
-| `REMY_ADMIN_KEY` | remy | Enables Remy's admin API. Empty: disabled (the `remy` command works without it). |
+| `EMILE_URL`, `DORA_URL` | bob | Only if a service runs elsewhere. Defaults: `http://emile:8000`, `http://dora:8000`. |
 | `EMILE_SECRET_KEY` | emile | Encrypts the stored calendar password. Empty: no shopping calendar sync. |
 | `SEGMENTS_BBOX` | segments | Area of the BRouter tiles, `lon_min,lat_min,lon_max,lat_max`. Default: mainland France. |
 | `DORA_LOG_LEVEL` | dora | Dora's log level (`INFO`). |
 
-The services' other settings are in their own wikis: [Remy](https://github.com/Constantin-Hentgen/Remy/wiki/Configuration), [Emile](https://github.com/Constantin-Hentgen/Emile/wiki/Configuration), [Dora](https://github.com/Constantin-Hentgen/Dora/wiki/Configuration).
-
-### Remy
-
-Meals, profile and meal questions. The coach still breaks a meal into foods and weights; Remy matches them to Ciqual and computes the nutrients, the day's needs and the recaps. A dish logged twice within three hours is not counted twice. See [Meals and Nutrition](Meals-and-Nutrition).
+The services' other settings are in their own wikis: [Emile](https://github.com/Constantin-Hentgen/Emile/wiki/Configuration), [Dora](https://github.com/Constantin-Hentgen/Dora/wiki/Configuration).
 
 ### Emile
 
-Shopping list, stock, meal-prep boxes and recipes. Ticking an item puts it in the stock in the same call; a list replaced by a new one makes its old buttons answer « Cette liste a été remplacée ». The « still there? » check, the boxes count and the recipe search are Emile's rules. To change the number of boxes later: `PATCH /v1/household` with `{"meal_boxes": 4}`.
+Shopping list, meal-prep box count and recipe search. A list replaced by a new one makes its old buttons answer « Cette liste a été remplacée ». [Changed in v7.0.0] Emile still keeps a stock of ticked items, but Bob no longer reads or shows it. To change the number of boxes later: `PATCH /v1/household` with `{"meal_boxes": 4}`.
 
 #### Shopping calendar
 
@@ -108,6 +104,6 @@ Running loops. Bob sends the place (or coordinates), distance, surface, the lang
 
 ### Backups and upgrades
 
-- Back up `remy-data` and `emile-data` like `coach-data`. In Portainer the volumes are named `<stack name>_remy-data` and so on. `dora-segments` is map data, downloaded again if lost.
+- Back up `emile-data` like `coach-data`. In Portainer the volumes are named `<stack name>_emile-data` and so on. `dora-segments` is map data, downloaded again if lost.
 - Bob's releases upgrade the services: a new Bob version moves the version and the client together. Do not change the image tags or Git tags by hand.
 - A service bug or a missing feature is fixed in that service's repository, then picked up by a Bob release.

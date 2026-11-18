@@ -19,9 +19,6 @@ You don't need commands to talk to the coach: any text or voice message is a req
 | [`/shopping`](#shopping) | | yes |
 | [`/list`](#list) | | no |
 | [`/recipes`](#recipes) | | yes, once per list |
-| [`/eat`](#eat) | | yes |
-| [`/stock`](#stock) | | no |
-| [`/nutrition`](#nutrition) | `/nutri` | no |
 | [`/routes`](#routes) | `/parcours` | no |
 | [`/newroute`](#newroute) | | no |
 | [`/meme`](#meme) | | yes |
@@ -85,7 +82,7 @@ Runs the [morning briefing](Coaching#morning-briefing) now, including replanning
 
 [Since v3.0.0]
 
-A shopping list for 7 days, sent as a checklist. Takes an optional number of days, capped at 14. E.g., `/shopping 3`. See [Meals and Nutrition](Meals-and-Nutrition#shopping-list).
+A shopping list for 7 days, sent as a checklist. Takes an optional number of days, capped at 14. E.g., `/shopping 3`. See [Shopping List](Meals-and-Nutrition#shopping-list).
 
 ### /list
 
@@ -97,25 +94,19 @@ Shows the current shopping checklist again.
 
 [Since v3.0.0]
 
-Meal-prep recipes for the current shopping list. They are generated once per list and then shown again for free; `/recipes new` (or `nouvelles`, `autres`) generates different ones.
+Meal-prep recipes for the current shopping list, sent as text. They are generated once per list and then shown again for free; `/recipes new` (or `nouvelles`, `autres`) generates different ones.
 
 ### /eat
 
-[Since v3.0.0]
-
-Three dish ideas for the meal you're about to eat, as buttons. See [Meals and Nutrition](Meals-and-Nutrition#eat).
+[Since v3.0.0] [Removed in v7.0.0] Bob no longer suggests meals on request. See [Shopping List](Meals-and-Nutrition).
 
 ### /stock
 
-[Since v3.0.0]
-
-What is in your kitchen stock, with how long ago each item was bought and, for fresh items, until when it keeps.
+[Since v3.0.0] [Removed in v7.0.0] Bob no longer tracks the kitchen stock.
 
 ### /nutrition
 
-[Since v3.0.0]
-
-Today's meals and nutrients, today's needs vs intake, and the average of the last 7 well-logged days. Computed by Remy from the Ciqual table. See [Meals and Nutrition](Meals-and-Nutrition#nutrition).
+[Since v3.0.0] [Removed in v7.0.0] Bob no longer logs meals or computes nutrients.
 
 ### /routes
 

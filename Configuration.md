@@ -51,13 +51,8 @@ Environment Variables
 | `WEATHER_ALERT_FREEZE_C` | [Ice Threshold](#ice-threshold) |
 | `BRIEFING_TIME` | [Morning Briefing Time](#morning-briefing-time) |
 | `WEEKLY_REVIEW_TIME` | [Weekly Review Time](#weekly-review-time) |
-| `EAT_SUGGEST_TIMES` | [Meal Suggestion Times](#meal-suggestion-times) |
-| `MEAL_CHECK_TIMES` | [Meal Question Times](#meal-question-times) |
-| `NUTRITION_CHECK_TIME` | [Nutrition Check Time](#nutrition-check-time) |
-| `PANTRY_CHECK_TIME` | [Keep-By Check Time](#keep-by-check-time) |
-| `NEW_DISH_TIME` | [Dish of the Week Time](#dish-of-the-week-time) |
 | `MEAL_BOXES` | [Meal-Prep Boxes](#meal-prep-boxes) |
-| `SHOP_LAST_CALL` | [Shop Last Call](#shop-last-call) |
+| `EAT_SUGGEST_TIMES`, `MEAL_CHECK_TIMES`, `NUTRITION_CHECK_TIME`, `PANTRY_CHECK_TIME`, `NEW_DISH_TIME`, `SHOP_LAST_CALL` | [Removed food settings](#removed-food-settings) |
 | `WHISPER_MODEL` | [Voice Model](#voice-model) |
 | `GIPHY_API_KEY` | [GIPHY API Key](#giphy-api-key) |
 | `COACH_PORT` | [Host Port](#host-port) |
@@ -174,7 +169,7 @@ Coach
 
 Language the coach speaks: his replies, the help and the `/` command menu, buttons, weather forecast and alerts, recaps, route captions, day names and number formats. Voice messages are transcribed in this language, and recipes come from the matching Wikibooks cookbook. An unsupported value falls back to French with an error in the logs. E.g., `BOT_LANGUAGE=en`.
 
-**Note:** The coach's internal instructions stay in French in both languages, and the Ciqual food table used by [Remy](Services#remy) has French names: the coach searches it in French and answers in your language. See [Known Limitations](Known-Limitations#languages).
+**Note:** The coach's internal instructions stay in French in both languages; the coach answers in your language. See [Known Limitations](Known-Limitations#languages).
 
 ### Conversation Model
 
@@ -182,7 +177,7 @@ Language the coach speaks: his replies, the help and the `/` command menu, butto
 
 **Type:** model ID of the [provider](#model-provider). **Default:** the provider's default model (see the table); required for providers without one.
 
-Model used for everything except the weekly review: conversation, voice notes, debriefs, briefing, meals, shopping. Pick a model with tool calling. Falls back to the old `CLAUDE_MODEL`. E.g., `LLM_MODEL=gpt-5-mini` (OpenAI), `LLM_MODEL=anthropic/claude-haiku-5-5` (OpenRouter), `LLM_MODEL=qwen3:14b` (Ollama).
+Model used for everything except the weekly review: conversation, voice notes, debriefs, briefing, shopping. Pick a model with tool calling. Falls back to the old `CLAUDE_MODEL`. E.g., `LLM_MODEL=gpt-5-mini` (OpenAI), `LLM_MODEL=anthropic/claude-haiku-5-5` (OpenRouter), `LLM_MODEL=qwen3:14b` (Ollama).
 
 ### Planning Model
 
@@ -471,55 +466,9 @@ Daily [morning briefing](Coaching#morning-briefing). E.g., `BRIEFING_TIME=07:15`
 
 Weekly [review](Coaching#weekly-review). Days `mon`…`sun` (or `lun`…`dim`). `/review` works even when `off`. E.g., `WEEKLY_REVIEW_TIME=mon 07:30`.
 
-### Meal Suggestion Times
+### Removed food settings
 
-[Since v3.0.0]
-
-* `EAT_SUGGEST_TIMES=...`
-
-**Type:** list of `HH:MM`, or `off`. **Default:** `07:00,11:30,18:30`.
-
-When dish ideas are sent on their own, for the meal coming next. See [Meals and Nutrition](Meals-and-Nutrition#eat). E.g., `EAT_SUGGEST_TIMES=07:00,19:00`.
-
-### Meal Question Times
-
-[Since v3.0.0]
-
-* `MEAL_CHECK_TIMES=...`
-
-**Type:** list of `HH:MM`, or `off`. **Default:** `10:30,14:30,21:30`.
-
-When « tu as mangé quoi ? » is asked, only if no meal was logged since the previous question (5 h at most). See [Meals and Nutrition](Meals-and-Nutrition#food-log). E.g., `MEAL_CHECK_TIMES=14:30,21:30`.
-
-### Nutrition Check Time
-
-[Since v3.0.0]
-
-* `NUTRITION_CHECK_TIME=...`
-
-**Type:** `HH:MM` or `off`. **Default:** `22:00` [Changed in v3.2.0: was `22:30`].
-
-Time of the daily nutrition recap (dishes, calories vs needs, macros), followed by a coach note when the day was off. See [Meals and Nutrition](Meals-and-Nutrition#evening-recap). E.g., `NUTRITION_CHECK_TIME=23:00`.
-
-### Keep-By Check Time
-
-[Since v3.0.0]
-
-* `PANTRY_CHECK_TIME=...`
-
-**Type:** `HH:MM` or `off`. **Default:** `18:00`.
-
-Daily « Encore là ? » for fresh stock items that reached their keep-by date. E.g., `PANTRY_CHECK_TIME=19:00`.
-
-### Dish of the Week Time
-
-[Since v3.0.0]
-
-* `NEW_DISH_TIME=...`
-
-**Type:** `day HH:MM` or `off`. **Default:** `sat 10:00`.
-
-Weekly new dish to discover. See [Meals and Nutrition](Meals-and-Nutrition#dish-of-the-week). E.g., `NEW_DISH_TIME=sun 11:00`.
+[Removed in v7.0.0] Bob no longer tracks meals or the kitchen stock, so these variables are no longer read and can be deleted: `EAT_SUGGEST_TIMES` (meal ideas before meals), `MEAL_CHECK_TIMES` (« tu as mangé quoi ? »), `NUTRITION_CHECK_TIME` (evening nutrition recap), `PANTRY_CHECK_TIME` (« Encore là ? »), `NEW_DISH_TIME` (dish of the week) and `SHOP_LAST_CALL`.
 
 Meals
 -----
@@ -529,16 +478,6 @@ Meals
 [Since v3.0.0]
 
 [Removed in v6.0.0] The number of boxes is set in Emile (`emile setup … --boxes 5`, or `PATCH /v1/household`): see [Services](Services). `MEAL_BOXES` is no longer read.
-
-### Shop Last Call
-
-[Since v3.0.0]
-
-* `SHOP_LAST_CALL=...`
-
-**Type:** `HH:MM` or `off`. **Default:** `19:30`.
-
-After this time and before 07:00, meal ideas only use what's in stock. `off` = shopping always possible. E.g., `SHOP_LAST_CALL=20:00`.
 
 Extras
 ------
@@ -588,7 +527,7 @@ Directory of the state file and the Whisper model. Fixed to `/data` by `docker-c
 
 **Type:** integer (seconds). **Default:** `8`.
 
-Timeout of outgoing HTTP calls (Dreeve, weather, GIPHY, Remy, Emile). E.g., `HTTP_TIMEOUT=15`.
+Timeout of outgoing HTTP calls (Dreeve, weather, GIPHY, Emile). E.g., `HTTP_TIMEOUT=15`.
 
 ### Log Level
 

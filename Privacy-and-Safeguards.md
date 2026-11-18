@@ -5,7 +5,7 @@ Bob is self-hosted and single-user. This page lists what stays on your server, w
 
 ### What stays on your server
 
-- The state file (`coach_state.json` in the `coach-data` volume): memory, goals, chat history (last `HISTORY_MESSAGES` messages). [Since v6.0.0] The food log and profile are in Remy's volume (`remy-data`), the shopping list and stock in Emile's (`emile-data`): same server, same stack, nothing published on the host.
+- The state file (`coach_state.json` in the `coach-data` volume): memory, goals, chat history (last `HISTORY_MESSAGES` messages). [Since v6.0.0] The shopping list is in Emile's volume (`emile-data`): same server, same stack, nothing published on the host. [Removed in v7.0.0] Bob no longer logs meals; an older food log stays in Remy's volume (`remy-data`) until you delete it.
 - Voice recordings: transcribed locally, never sent anywhere.
 - Your secrets: only in your environment (`.env` or stack variables). `.env` is excluded from Git (`.gitignore`) and from the Docker image (`.dockerignore`).
 
@@ -13,13 +13,13 @@ Bob is self-hosted and single-user. This page lists what stays on your server, w
 
 | Destination | What | When |
 |---|---|---|
-| Your language model provider (Anthropic, OpenAI…; nothing leaves your network with a local server) | Your message (or voice transcription) and the coach's context: calendar, weather, Dreeve data, memory, goals, check-ins, stock, meals | Every coach reply |
+| Your language model provider (Anthropic, OpenAI…; nothing leaves your network with a local server) | Your message (or voice transcription) and the coach's context: calendar, weather, Dreeve data, memory, goals, check-ins, shopping list | Every coach reply |
 | Your CalDAV server | Training sessions (Bob); the shopping event (Emile) | When the coach plans; when the list changes |
 | Your Dreeve instance | Read requests only | Every reply, new-run checks |
 | Open-Meteo | Coordinates of your training places | Forecasts |
 | tile.openstreetmap.org (by Dora) | Map area of a loop | `/routes`, `/newroute` |
 | nominatim.openstreetmap.org (by Dora) | A place typed in free text, or a session location that isn't one of your places | `/routes`, `/newroute` |
-| fr.wikibooks.org (by Emile) | Dish names | `/eat` recipes |
+| fr.wikibooks.org (by Emile) | Dish names | `/recipes` |
 | GIPHY | Nothing for catalogue memes (the GIF is fetched by Telegram); a meme name in English otherwise | GIFs, `/meme` |
 
 ### Safeguards

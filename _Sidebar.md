@@ -9,7 +9,7 @@
 * [Commands](Commands)
 * [Coaching](Coaching)
 * [Weather Alerts](Weather-Alerts)
-* [Meals and Nutrition](Meals-and-Nutrition)
+* [Shopping List](Meals-and-Nutrition)
 * [Running Routes](Running-Routes)
 
 **When something goes wrong**
