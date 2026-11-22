@@ -66,6 +66,10 @@ This is the only thing Bob sends on its own. A few minutes after a new run appea
 
 Then a check-in [Since v3.0.0]: how the run felt with one tap from **0 (dead) to 10 (easy as walking)** [Changed in v3.3.0, was effort 1 to 10 with 10 = all out; older check-ins are converted], then your legs (🟢 Fraîches, 🟡 Normales, 🟠 Lourdes, 🔴 Douleur). Pain triggers a follow-up question. The last 14 days of check-ins are in every reply.
 
+The legs answer turns the check-in message into a recap (« Ressenti 7/10 · jambes : fraîches ✅ ») instead of sending a thank-you [Changed in v7.0.0].
+
+To correct a past feeling, just say so (« en fait mardi c'était un 6 », « jambes lourdes plutôt »). The coach sees each check-in's id in its context and calls the `set_run_feeling` tool, which replaces the stored feeling and/or legs for that run; the change is saved in the state file like the original answer [Since v7.0.0]. A value outside 0 to 10 or an unknown run is refused, and nothing changes.
+
 **Note:** The first check after a fresh install only records your latest run as a reference; it is not debriefed. See [Known Limitations](Known-Limitations#first-run-not-debriefed).
 
 ### Weekly review
