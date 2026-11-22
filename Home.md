@@ -13,8 +13,8 @@ Bob is a self-hosted AI running coach you talk to on Telegram [Renamed in v4.0.0
 ### Using Bob
 
 * [Commands](Commands) lists every Telegram command, its arguments and whether it calls the model.
-* [Coaching](Coaching) explains planning, proposals, goals, memory, debriefs, check-ins and the scheduled briefings.
-* [Weather Alerts](Weather-Alerts) describes when a session triggers an alert and what the buttons do.
+* [Coaching](Coaching) explains planning, proposals, goals, memory, debriefs, check-ins and the on-demand briefing and review.
+* [Weather Alerts](Weather-Alerts) explains why automatic alerts were removed and what `/weather` still shows.
 * [Shopping List](Meals-and-Nutrition) covers `/shopping`, `/list` and `/recipes`.
 * [Running Routes](Running-Routes) explains how loops are built, scored and sent as maps and GPX files.
 

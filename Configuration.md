@@ -41,17 +41,14 @@ Environment Variables
 | `WEATHER_LAT` | [Single Place Latitude (old) (deprecated)](#single-place-latitude-old) |
 | `WEATHER_LON` | [Single Place Longitude (old) (deprecated)](#single-place-longitude-old) |
 | `WEATHER_API_URL` | [Forecast API URL](#forecast-api-url) |
-| `RAIN_ALERT_CHECK_MINUTES` | [Alert Check Interval](#alert-check-interval) |
-| `RAIN_ALERT_HOURS_AHEAD` | [Alert Window](#alert-window) |
 | `RAIN_ALERT_PROBABILITY` | [Rain Probability Threshold](#rain-probability-threshold) |
 | `RAIN_ALERT_MIN_MM` | [Rain Amount Threshold](#rain-amount-threshold) |
 | `RAIN_ALERT_SKIP_KEYWORDS` | [Skipped Keywords](#skipped-keywords) |
 | `WEATHER_ALERT_HEAT_C` | [Heat Threshold](#heat-threshold) |
 | `WEATHER_ALERT_GUST_KMH` | [Wind Threshold](#wind-threshold) |
 | `WEATHER_ALERT_FREEZE_C` | [Ice Threshold](#ice-threshold) |
-| `BRIEFING_TIME` | [Morning Briefing Time](#morning-briefing-time) |
-| `WEEKLY_REVIEW_TIME` | [Weekly Review Time](#weekly-review-time) |
 | `MEAL_BOXES` | [Meal-Prep Boxes](#meal-prep-boxes) |
+| `BRIEFING_TIME`, `WEEKLY_REVIEW_TIME`, `RAIN_ALERT_CHECK_MINUTES`, `RAIN_ALERT_HOURS_AHEAD` | [Removed alert and schedule settings](#removed-alert-and-schedule-settings) |
 | `EAT_SUGGEST_TIMES`, `MEAL_CHECK_TIMES`, `NUTRITION_CHECK_TIME`, `PANTRY_CHECK_TIME`, `NEW_DISH_TIME`, `SHOP_LAST_CALL` | [Removed food settings](#removed-food-settings) |
 | `WHISPER_MODEL` | [Voice Model](#voice-model) |
 | `GIPHY_API_KEY` | [GIPHY API Key](#giphy-api-key) |
@@ -177,7 +174,7 @@ Language the coach speaks: his replies, the help and the `/` command menu, butto
 
 **Type:** model ID of the [provider](#model-provider). **Default:** the provider's default model (see the table); required for providers without one.
 
-Model used for everything except the weekly review: conversation, voice notes, debriefs, briefing, shopping. Pick a model with tool calling. Falls back to the old `CLAUDE_MODEL`. E.g., `LLM_MODEL=gpt-5-mini` (OpenAI), `LLM_MODEL=anthropic/claude-haiku-5-5` (OpenRouter), `LLM_MODEL=qwen3:14b` (Ollama).
+Model used for everything except `/review`: conversation, voice notes, debriefs, `/briefing`, shopping. Pick a model with tool calling. Falls back to the old `CLAUDE_MODEL`. E.g., `LLM_MODEL=gpt-5-mini` (OpenAI), `LLM_MODEL=anthropic/claude-haiku-5-5` (OpenRouter), `LLM_MODEL=qwen3:14b` (Ollama).
 
 ### Planning Model
 
@@ -187,7 +184,7 @@ Model used for everything except the weekly review: conversation, voice notes, d
 
 **Type:** model ID of the [provider](#model-provider). **Default:** the provider's planning model (see the table), otherwise [`LLM_MODEL`](#conversation-model).
 
-Model used only for the [weekly review](Coaching#weekly-review), automatic or `/review`. Set it to the conversation model to use one model everywhere. Falls back to the old `CLAUDE_PLANNING_MODEL`. E.g., `LLM_PLANNING_MODEL=claude-haiku-5-5`.
+Model used only for the [weekly review](Coaching#weekly-review), run by `/review`. Set it to the conversation model to use one model everywhere. Falls back to the old `CLAUDE_PLANNING_MODEL`. E.g., `LLM_PLANNING_MODEL=claude-haiku-5-5`.
 
 ### Max Output Tokens
 
@@ -261,7 +258,7 @@ Each old name is still read when its new name is empty.
 
 **Type:** integer (days). **Default:** `30`.
 
-Days ahead (re)planned by the [morning briefing](Coaching#morning-briefing). E.g., `PLANNING_HORIZON_DAYS=21`.
+Days ahead (re)planned by [`/briefing`](Coaching#morning-briefing). E.g., `PLANNING_HORIZON_DAYS=21`.
 
 ### Calendar Context
 
@@ -334,8 +331,8 @@ Dreeve activity types counted as runs. E.g., `DREEVE_RUN_TYPES=Run,TrailRun`.
 
 How often Dreeve is checked for new runs to debrief. `0` disables detection. Each check is one REST call; the model only runs when there is a new run. E.g., `ACTIVITY_POLL_MINUTES=5`.
 
-Weather and Alerts
-------------------
+Weather and Thresholds
+----------------------
 
 ### Training Places
 
@@ -343,7 +340,7 @@ Weather and Alerts
 
 **Type:** `Name: lat, lon | Name: lat, lon`. **Default:** empty (weather disabled).
 
-Your training places. They drive forecasts in replies, [weather alerts](Weather-Alerts) and [running routes](Running-Routes). Names are matched against an event's location. Startup fails with an explicit message if the format or coordinates are invalid. E.g., `WEATHER_LOCATIONS=Maison: 48.85, 2.35 | Travail: 48.89, 2.24`.
+Your training places. They drive forecasts in replies, [`/weather`](Weather-Alerts) and [running routes](Running-Routes). Names are matched against an event's location. Startup fails with an explicit message if the format or coordinates are invalid. E.g., `WEATHER_LOCATIONS=Maison: 48.85, 2.35 | Travail: 48.89, 2.24`.
 
 ### Single Place Latitude (old)
 
@@ -373,23 +370,7 @@ See `WEATHER_LAT`.
 
 Open-Meteo-compatible forecast endpoint (no key needed). E.g., `WEATHER_API_URL=https://api.open-meteo.com/v1/forecast`.
 
-### Alert Check Interval
-
-* `RAIN_ALERT_CHECK_MINUTES=...`
-
-**Type:** integer (minutes). **Default:** `60`.
-
-How often upcoming sessions are checked against the hourly forecast. `0` disables all weather alerts. Despite the name, it drives every hazard. E.g., `RAIN_ALERT_CHECK_MINUTES=30`.
-
-### Alert Window
-
-**Note:** [Changed in v3.0.0] Default was `24`.
-
-* `RAIN_ALERT_HOURS_AHEAD=...`
-
-**Type:** integer (hours). **Default:** `48`.
-
-Sessions starting within this many hours are watched. E.g., `RAIN_ALERT_HOURS_AHEAD=24`.
+[Changed in v7.0.0] These thresholds no longer trigger automatic alerts. They are only used by [`/weather`](Commands#weather) and by the coach's context, to flag rain, heat, wind or ice on your sessions. See [Weather Alerts](Weather-Alerts).
 
 ### Rain Probability Threshold
 
@@ -397,7 +378,7 @@ Sessions starting within this many hours are watched. E.g., `RAIN_ALERT_HOURS_AH
 
 **Type:** integer (%). **Default:** `60`.
 
-Rain alert when the peak precipitation probability over the session slot reaches this value… E.g., `RAIN_ALERT_PROBABILITY=70`.
+Rain is flagged when the peak precipitation probability over the session slot reaches this value… E.g., `RAIN_ALERT_PROBABILITY=70`.
 
 ### Rain Amount Threshold
 
@@ -413,7 +394,7 @@ Rain alert when the peak precipitation probability over the session slot reaches
 
 **Type:** comma-separated list. **Default:** `repos,rest,off`.
 
-Events whose title contains one of these whole words are not watched. E.g., `RAIN_ALERT_SKIP_KEYWORDS=repos,rest,off,vélo`.
+Events whose title contains one of these whole words are not flagged. E.g., `RAIN_ALERT_SKIP_KEYWORDS=repos,rest,off,vélo`.
 
 ### Heat Threshold
 
@@ -423,7 +404,7 @@ Events whose title contains one of these whole words are not watched. E.g., `RAI
 
 **Type:** number (°C). **Default:** `28`.
 
-Heat alert when the peak "feels like" temperature over the slot reaches this value. E.g., `WEATHER_ALERT_HEAT_C=30`.
+Heat is flagged when the peak "feels like" temperature over the slot reaches this value. E.g., `WEATHER_ALERT_HEAT_C=30`.
 
 ### Wind Threshold
 
@@ -433,7 +414,7 @@ Heat alert when the peak "feels like" temperature over the slot reaches this val
 
 **Type:** number (km/h). **Default:** `50`.
 
-Wind alert when peak gusts over the slot reach this value. E.g., `WEATHER_ALERT_GUST_KMH=60`.
+Wind is flagged when peak gusts over the slot reach this value. E.g., `WEATHER_ALERT_GUST_KMH=60`.
 
 ### Ice Threshold
 
@@ -443,28 +424,14 @@ Wind alert when peak gusts over the slot reach this value. E.g., `WEATHER_ALERT_
 
 **Type:** number (°C). **Default:** `1`.
 
-Ice alert when the minimum temperature is at or below this value with snow, freezing rain, or wet ground (precipitation in the 12 h before). E.g., `WEATHER_ALERT_FREEZE_C=0`.
+Ice is flagged when the minimum temperature is at or below this value with snow, freezing rain, or wet ground (precipitation in the 12 h before). E.g., `WEATHER_ALERT_FREEZE_C=0`.
 
-Schedules
----------
+Removed settings
+----------------
 
-### Morning Briefing Time
+### Removed alert and schedule settings
 
-* `BRIEFING_TIME=...`
-
-**Type:** `HH:MM` or `off`. **Default:** `08:00`.
-
-Daily [morning briefing](Coaching#morning-briefing). E.g., `BRIEFING_TIME=07:15`.
-
-### Weekly Review Time
-
-[Since v3.0.0]
-
-* `WEEKLY_REVIEW_TIME=...`
-
-**Type:** `day HH:MM` or `off`. **Default:** `sun 19:00`.
-
-Weekly [review](Coaching#weekly-review). Days `mon`…`sun` (or `lun`…`dim`). `/review` works even when `off`. E.g., `WEEKLY_REVIEW_TIME=mon 07:30`.
+[Removed in v7.0.0] Bob never writes first anymore, except the [debrief and check-in](Coaching#debriefs-and-check-ins) after a new run. These variables are no longer read and can be deleted: `BRIEFING_TIME` (morning briefing), `WEEKLY_REVIEW_TIME` (weekly review), `RAIN_ALERT_CHECK_MINUTES` and `RAIN_ALERT_HOURS_AHEAD` (automatic weather alerts). Use [`/briefing`](Commands#briefing), [`/review`](Commands#review) and [`/weather`](Commands#weather) on demand. The old `weather_alerts` key stays in the state file, unused.
 
 ### Removed food settings
 

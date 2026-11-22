@@ -56,11 +56,13 @@ Lasting facts (preferences, habits, constraints, health, food, gear) are remembe
 
 ### Morning briefing
 
-Every day at [`BRIEFING_TIME`](Configuration#morning-briefing-time), the coach reviews load, check-ins, weather and goals, replans the next [`PLANNING_HORIZON_DAYS`](Configuration#planning-horizon) days, and sends a one- or two-line note about today only [Changed in v3.0.0].
+[Changed in v7.0.0] On demand only: [`/briefing`](Commands#briefing) runs it now. It is no longer sent on a schedule, because Bob never writes first except for [debriefs and check-ins](#debriefs-and-check-ins).
+
+The coach reviews load, check-ins, weather and goals, replans the next [`PLANNING_HORIZON_DAYS`](Configuration#planning-horizon) days, and sends a one- or two-line note about today only [Changed in v3.0.0].
 
 ### Debriefs and check-ins
 
-A few minutes after a new run appears in Dreeve (checked every [`ACTIVITY_POLL_MINUTES`](Configuration#new-run-check-interval)), the coach reacts in one or two short messages: the run vs the plan and your history, and what matters next. Changes are only proposed. If the model fails or takes more than 5 minutes, you still get the run's raw figures.
+This is the only thing Bob sends on its own. A few minutes after a new run appears in Dreeve (checked every [`ACTIVITY_POLL_MINUTES`](Configuration#new-run-check-interval)), the coach reacts in one or two short messages: the run vs the plan and your history, and what matters next. Changes are only proposed. If the model fails or takes more than 5 minutes, you still get the run's raw figures.
 
 Then a check-in [Since v3.0.0]: how the run felt with one tap from **0 (dead) to 10 (easy as walking)** [Changed in v3.3.0, was effort 1 to 10 with 10 = all out; older check-ins are converted], then your legs (🟢 Fraîches, 🟡 Normales, 🟠 Lourdes, 🔴 Douleur). Pain triggers a follow-up question. The last 14 days of check-ins are in every reply.
 
@@ -70,7 +72,9 @@ Then a check-in [Since v3.0.0]: how the run felt with one tap from **0 (dead) to
 
 [Since v3.0.0]
 
-At [`WEEKLY_REVIEW_TIME`](Configuration#weekly-review-time), the code counts planned vs done for the week (a planned session counts as done if a run exists that day), then the [planning model](Configuration#planning-model) reviews the week and the next one. Changes come as [proposals](#proposals).
+[Changed in v7.0.0] On demand only: [`/review`](Commands#review) runs it now; it is no longer sent every week.
+
+The code counts planned vs done for the week (a planned session counts as done if a run exists that day), then the [planning model](Configuration#planning-model) reviews the week and the next one. Changes come as [proposals](#proposals).
 
 ### GIFs
 

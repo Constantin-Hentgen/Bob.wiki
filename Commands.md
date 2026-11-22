@@ -3,6 +3,8 @@ Commands
 
 Every Telegram command, defined in [`commands.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/commands.py). All of them appear in Telegram's `/` menu. Commands marked "no model call" answer instantly from your data and cost nothing.
 
+Nothing is automatic [Changed in v7.0.0]: Bob never writes first, except the debrief and check-in after a new run. Briefings, reviews and weather are on demand only.
+
 You don't need commands to talk to the coach: any text or voice message is a request (see [Coaching](Coaching)).
 
 | Command | Aliases | Model call |
@@ -46,7 +48,7 @@ Your last 5 runs from Dreeve.
 
 [Since v3.0.0]
 
-The forecast for each place in [`WEATHER_LOCATIONS`](Configuration#training-places), with the hours it rains each day, then the weather of each session in the next 7 days on its exact slot [Since v3.1.0]. See [Weather Alerts](Weather-Alerts#hour-by-hour-forecast).
+The forecast for each place in [`WEATHER_LOCATIONS`](Configuration#training-places), with the hours it rains each day, then the weather of each session in the next 7 days on its exact slot [Since v3.1.0]. On demand only: no weather alert is sent automatically. See [Weather Alerts](Weather-Alerts#hour-by-hour-forecast).
 
 ### /goals
 
@@ -70,13 +72,13 @@ A debrief of your latest Dreeve run, like the [automatic one](Coaching#debriefs-
 
 [Since v3.0.0]
 
-The [weekly review](Coaching#weekly-review) of the current week, on [`LLM_PLANNING_MODEL`](Configuration#planning-model).
+On demand only: the [weekly review](Coaching#weekly-review) of the current week, on [`LLM_PLANNING_MODEL`](Configuration#planning-model).
 
 ### /briefing
 
 [Since v3.0.0]
 
-Runs the [morning briefing](Coaching#morning-briefing) now, including replanning the calendar.
+On demand only: runs the [morning briefing](Coaching#morning-briefing) now, including replanning the calendar.
 
 ### /shopping
 

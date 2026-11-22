@@ -27,7 +27,7 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 |---|---|---|
 | The bot replies « 👋 Configuration : ajoute TELEGRAM_CHAT_ID=… » | Setup mode: `TELEGRAM_CHAT_ID` is empty | See [Getting Started](Getting-Started#setup-mode) |
 | The bot doesn't answer; log `Message ignoré d'un chat non autorisé` | The message comes from another chat | Use the chat whose ID is `TELEGRAM_CHAT_ID` |
-| No briefing, debrief or alert at all | `TELEGRAM_CHAT_ID` empty: nothing is scheduled | Set it and restart |
+| No debrief or check-in after a run | `TELEGRAM_CHAT_ID` empty: nothing is scheduled | Set it and restart |
 | « Oups, mon message n'est pas parti 🥲 » | Sending a reply to Telegram failed | Try again; check the logs for the network error |
 | « ⚠️ J'ai eu un bug en route 🥲 » under a reply | An error or the 240 s limit per message (log `Délai global dépassé`) | Retry; look for the error just before in the logs |
 

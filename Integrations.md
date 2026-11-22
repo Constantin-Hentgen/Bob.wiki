@@ -18,7 +18,7 @@ Every external service, what it's used for and how it's configured.
 
 ### Language model
 
-[`LLM_PROVIDER`](Configuration#model-provider) picks the API: Anthropic's Messages API (with prompt caching), or the OpenAI-compatible Chat Completions API with tool calling for every other provider. `LLM_MODEL` handles conversation, debriefs, the briefing and shopping; `LLM_PLANNING_MODEL` handles only the weekly review. Each call has a 90 s timeout, each message 240 s overall. Token usage is logged after every reply.
+[`LLM_PROVIDER`](Configuration#model-provider) picks the API: Anthropic's Messages API (with prompt caching), or the OpenAI-compatible Chat Completions API with tool calling for every other provider. `LLM_MODEL` handles conversation, debriefs, `/briefing` and shopping; `LLM_PLANNING_MODEL` handles only `/review`. Each call has a 90 s timeout, each message 240 s overall. Token usage is logged after every reply.
 
 ### CalDAV
 
@@ -33,7 +33,7 @@ Two read-only channels:
 
 ### Open-Meteo
 
-One request covers all places in `WEATHER_LOCATIONS`: daily forecasts for the coach, hourly ones for weather alerts.
+One request covers all places in `WEATHER_LOCATIONS`: daily forecasts for the coach, hourly ones for `/weather` and the coach's session weather.
 
 ### Emile and Dora
 

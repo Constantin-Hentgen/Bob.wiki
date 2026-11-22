@@ -26,7 +26,7 @@ Recurring events (RRULE) are not expanded: only the master event is read, at its
 
 ### Missed schedules
 
-Scheduled jobs that are missed while the bot is down run late only within a grace period (one hour for the daily and weekly jobs); older ones are skipped.
+The new-run check is the only scheduled job [Changed in v7.0.0]. While the bot is down, nothing is sent; the next check picks up your latest run.
 
 ### Model behaviour
 

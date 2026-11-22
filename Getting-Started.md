@@ -19,7 +19,7 @@ Then set the ID and restart. With Docker Compose:
 docker compose up -d
 ```
 
-**Note:** No scheduled message (briefing, debriefs, alerts) is sent until `TELEGRAM_CHAT_ID` is set.
+**Note:** No debrief or check-in is sent until `TELEGRAM_CHAT_ID` is set. Bob never writes first otherwise.
 
 ### Checking the services
 

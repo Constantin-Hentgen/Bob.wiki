@@ -9,7 +9,7 @@ The runtime components and the services they talk to:
 flowchart LR
     TG[Telegram] <--> CORE[bot.py<br/>queue · auth · dispatch]
     CORE --- H[handlers/<br/>ui · kitchen · runs · jobs · info]
-    SCHED[APScheduler<br/>briefing · review · weather · new runs] --> H
+    SCHED[APScheduler<br/>new runs] --> H
     H --> AGENT[agent.py<br/>tool loop]
     AGENT <--> LLM[llm.py] <--> CLAUDE[(Anthropic or OpenAI-compatible API)]
     AGENT -- context --> CTX[calendar · weather · Dreeve history · shopping list]
@@ -32,7 +32,7 @@ flowchart LR
 | `handlers/ui.py` | Sending (one message per paragraph, typing pauses, max 4 in a row), keyboards, shopping checklist |
 | `handlers/kitchen.py` | Shopping checklist, `/shopping`, `/list`, `/recipes` |
 | `handlers/runs.py` | New-run detection, debriefs, check-ins |
-| `handlers/jobs.py` | Morning briefing, weekly review, weather alerts |
+| `handlers/jobs.py` | New-run detection, debrief and check-in |
 | `handlers/info.py` | Instant commands, `/routes`, `/newroute`, `/meme` |
 | `agent.py` | System prompt, context gathering, tool loop, timeouts, corrective retries |
 | `tools.py` | Tools exposed to the model, action ledger, failure report |
@@ -58,18 +58,15 @@ flowchart LR
 
 ### Scheduled jobs
 
-Only scheduled when `TELEGRAM_CHAT_ID` is set. Times are in `COACH_TZ`.
+Only scheduled when `TELEGRAM_CHAT_ID` is set. [Changed in v7.0.0] Bob never writes first except after a new run: the briefing, weekly review and weather alerts are on demand ([`/briefing`](Commands#briefing), [`/review`](Commands#review), [`/weather`](Commands#weather)).
 
 | Job | Trigger | Setting |
 |---|---|---|
-| Morning briefing | daily | `BRIEFING_TIME` |
-| Weekly review | weekly | `WEEKLY_REVIEW_TIME` |
-| Weather alerts | every N minutes | `RAIN_ALERT_CHECK_MINUTES` (needs places and a calendar) |
 | New-run detection | every N minutes | `ACTIVITY_POLL_MINUTES` (needs Dreeve) |
 
 ### State
 
-Everything persistent is one JSON file, `coach_state.json` in `COACH_DATA_DIR` (`/data` in Docker), written atomically (temporary file, fsync, rename). It holds the memory, goals, chat history, open proposals, check-ins, weather alert state and the last run seen. [Changed in v6.0.0] The shopping list is in Emile. [Removed in v7.0.0] Older food log, profile and stock keys stay in the file, unused. If it can't be read, it is kept as `coach_state.json.corrupt-<timestamp>` and the coach starts fresh.
+Everything persistent is one JSON file, `coach_state.json` in `COACH_DATA_DIR` (`/data` in Docker), written atomically (temporary file, fsync, rename). It holds the memory, goals, chat history, open proposals, check-ins and the last run seen. [Changed in v6.0.0] The shopping list is in Emile. [Removed in v7.0.0] Older food log, profile, stock and `weather_alerts` keys stay in the file, unused. If it can't be read, it is kept as `coach_state.json.corrupt-<timestamp>` and the coach starts fresh.
 
 ### Design principles
 

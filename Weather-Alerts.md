@@ -1,20 +1,15 @@
 Weather Alerts
 ==============
 
-Bob warns you when the forecast threatens a planned session, and tells you when it clears. Alerts are built by the code in [`weather_alerts.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/weather_alerts.py), without a model call.
+[Removed in v7.0.0] Bob no longer sends automatic weather alerts. It never writes first, except the [debrief and check-in](Coaching#debriefs-and-check-ins) after a new run. The « 🔁 Adapter » and « 👍 Je garde » buttons and the « ✅ Bonne nouvelle » message are gone, along with `RAIN_ALERT_CHECK_MINUTES` and `RAIN_ALERT_HOURS_AHEAD` (see [Removed alert and schedule settings](Configuration#removed-alert-and-schedule-settings)). The old `weather_alerts` key stays in the state file, unused.
 
-### Which sessions are watched
+What remains is on demand: [`/weather`](Commands#weather), and the coach's awareness of the thresholds in its context, so it can flag rain, heat, wind or ice on a session when you talk to it. Forecasts are built by the code in [`weather_alerts.py`](https://github.com/Constantin-Hentgen/Bob/blob/main/bob/weather_alerts.py), without a model call.
 
-Every [`RAIN_ALERT_CHECK_MINUTES`](Configuration#alert-check-interval), sessions starting within [`RAIN_ALERT_HOURS_AHEAD`](Configuration#alert-window) hours are checked, except:
-
-* all-day events and events longer than 5 hours;
-* events whose title contains a word from [`RAIN_ALERT_SKIP_KEYWORDS`](Configuration#skipped-keywords).
-
-**Note:** Alerts need [`WEATHER_LOCATIONS`](Configuration#training-places), `CALDAV_URL` and `TELEGRAM_CHAT_ID`.
+**Note:** This needs [`WEATHER_LOCATIONS`](Configuration#training-places) and a calendar (`CALDAV_URL`).
 
 ### Session place
 
-The forecast used is the one of the session's place: the event's location field (filled by the coach when it plans), else a place name found in the title or description, else the first place in `WEATHER_LOCATIONS`.
+The forecast used is the one of the session's place: the event's location field (filled by the coach when it plans), else a place name found in the title or description, else the first place in `WEATHER_LOCATIONS`. Events whose title contains a word from [`RAIN_ALERT_SKIP_KEYWORDS`](Configuration#skipped-keywords), all-day events and events longer than 5 hours are not flagged.
 
 ### Hazards
 
@@ -39,20 +34,3 @@ dim 15/11 : 🌧️ pluie, 6.0–13.8°C, pluie 3.33 mm (78 %) : 12h–14h (1.3 
 ```
 
 A session marked « sec » gets no rain during its slot, even on a rainy day, and the coach is told not to move it for the day's total. An hour counts as rainy from 0.1 mm.
-
-### Alert message
-
-An alert shows the session, the hazards at its place and the conditions at your other places:
-
-```text
-⚠️ Météo à surveiller sur ta séance « Fractionné 8×400 m »
-- 📅 mar 10/11 18:30–19:30 (dans 31 h)
-- 📍 Maison : ☔ pluie 80 %, 2.4 mm · 💨 vent rafales 62 km/h
-- 📍 Travail : ✅ RAS, bonne alternative
-```
-
-« 🔁 Adapter » asks the coach to move or adapt the session; « 👍 Je garde » keeps it. You can also just reply, e.g. « décale-la à demain ».
-
-### Repeats and all-clear
-
-Each hazard is signalled once per session; a new hazard triggers a new alert, and a moved session is checked again. If every signalled hazard disappears, a « ✅ Bonne nouvelle » message follows once, at least one hour before the session.
