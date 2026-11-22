@@ -14,7 +14,7 @@ Adding a language means translating `bob/locales/en.py` into a new module; see [
 
 ### Single user
 
-One instance serves one Telegram chat ([`TELEGRAM_CHAT_ID`](Configuration#telegram-chat-id)), with one memory, one calendar and one food log. Messages from other chats are ignored.
+One instance serves one Telegram chat ([`TELEGRAM_CHAT_ID`](Configuration#telegram-chat-id)), with one memory and one calendar. Messages from other chats are ignored.
 
 ### First run not debriefed
 
@@ -34,9 +34,9 @@ The coach is a language model. The code checks what it can (calendar writes are 
 
 **Note:** It is not medical advice. Pain and injuries are taken into account in planning, but see a professional.
 
-### Recipes
+### Food
 
-Wikibooks matches (found by Emile) are approximate: the coach only uses a recipe when it fits, otherwise writes its own.
+[Removed in v7.0.0] Bob does not handle food: no meal log, shopping list or recipes. If you ask, the coach says so in one line. See [Meals and Nutrition](Meals-and-Nutrition).
 
 ### Routes
 

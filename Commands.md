@@ -18,9 +18,6 @@ You don't need commands to talk to the coach: any text or voice message is a req
 | [`/debrief`](#debrief) | | yes |
 | [`/review`](#review) | | yes (planning model) |
 | [`/briefing`](#briefing) | | yes |
-| [`/shopping`](#shopping) | | yes |
-| [`/list`](#list) | | no |
-| [`/recipes`](#recipes) | | yes, once per list |
 | [`/routes`](#routes) | `/parcours` | no |
 | [`/newroute`](#newroute) | | no |
 | [`/meme`](#meme) | | yes |
@@ -82,25 +79,19 @@ On demand only: runs the [morning briefing](Coaching#morning-briefing) now, incl
 
 ### /shopping
 
-[Since v3.0.0]
-
-A shopping list for 7 days, sent as a checklist. Takes an optional number of days, capped at 14. E.g., `/shopping 3`. See [Shopping List](Meals-and-Nutrition#shopping-list).
+[Since v3.0.0] [Removed in v7.0.0] Bob no longer builds shopping lists. See [Meals and Nutrition](Meals-and-Nutrition).
 
 ### /list
 
-[Since v3.0.0]
-
-Shows the current shopping checklist again.
+[Since v3.0.0] [Removed in v7.0.0] There is no shopping checklist to show anymore.
 
 ### /recipes
 
-[Since v3.0.0]
-
-Meal-prep recipes for the current shopping list, sent as text. They are generated once per list and then shown again for free; `/recipes new` (or `nouvelles`, `autres`) generates different ones.
+[Since v3.0.0] [Removed in v7.0.0] Bob no longer gives recipes.
 
 ### /eat
 
-[Since v3.0.0] [Removed in v7.0.0] Bob no longer suggests meals on request. See [Shopping List](Meals-and-Nutrition).
+[Since v3.0.0] [Removed in v7.0.0] Bob no longer suggests meals on request. See [Meals and Nutrition](Meals-and-Nutrition).
 
 ### /stock
 

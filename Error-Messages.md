@@ -66,13 +66,11 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 |---|---|---|
 | « Il me faut tes lieux (WEATHER_LOCATIONS…) » on `/routes` | No places configured | Set `WEATHER_LOCATIONS` |
 | « J'ai pas réussi à tracer de boucle là » | Dora or its BRouter down (first start: tiles still downloading), or no route found | Check `/health` and `docker logs dora`; retry, or try another distance |
-| « La cuisine ne répond pas, rien n'a changé » / « 🛒 La liste de courses ne répond pas » | Emile unreachable | `/health` → `services.emile`; `docker logs emile` |
-| `[EMILE] …` / `[DORA] …` at startup | Wrong key (`Unauthorized`) or service not started | Check the key; see [Services](Services) |
+| `[DORA] …` at startup | Wrong key (`Unauthorized`) or service not started | Check the key; see [Services](Services) |
 | « Pour les mèmes, il me faut une clé GIPHY » | `GIPHY_API_KEY` empty | Add a free key |
 | « 🎙️ Les messages vocaux sont désactivés » | `WHISPER_MODEL=off` | Set a model, e.g. `small` |
 | « 🎙️ Vocal trop long » | Voice note over 5 minutes | Send a shorter one |
 | First voice note is slow | The Whisper model is downloaded once (`[VOIX] Chargement du modèle Whisper …`) | Wait; it's kept in memory afterwards |
-| Recipes have no 📖 source link | Emile found no close Wikibooks recipe | Nothing to do: the coach writes the recipe itself |
 
 ### State file
 

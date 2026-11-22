@@ -1,7 +1,7 @@
 Bob
 =============
 
-Bob is a self-hosted AI running coach you talk to on Telegram [Renamed in v4.0.0, was Running Coach]. He plans your sessions in your own CalDAV calendar, uses your Dreeve training data and the weather, tracks what you eat, and remembers your preferences; he speaks French or English. The [README](https://github.com/Constantin-Hentgen/Bob#readme) covers installation with Docker Compose; this wiki covers everything after that.
+Bob is a self-hosted AI running coach you talk to on Telegram [Renamed in v4.0.0, was Running Coach]. He plans your sessions in your own CalDAV calendar, uses your Dreeve training data and the weather, and remembers your preferences; he speaks French or English. The [README](https://github.com/Constantin-Hentgen/Bob#readme) covers installation with Docker Compose; this wiki covers everything after that.
 
 ### Getting Bob running
 
@@ -15,7 +15,7 @@ Bob is a self-hosted AI running coach you talk to on Telegram [Renamed in v4.0.0
 * [Commands](Commands) lists every Telegram command, its arguments and whether it calls the model.
 * [Coaching](Coaching) explains planning, proposals, goals, memory, debriefs, check-ins and the on-demand briefing and review.
 * [Weather Alerts](Weather-Alerts) explains why automatic alerts were removed and what `/weather` still shows.
-* [Shopping List](Meals-and-Nutrition) covers `/shopping`, `/list` and `/recipes`.
+* [Meals and Nutrition](Meals-and-Nutrition) explains that Bob no longer handles food [Removed in v7.0.0].
 * [Running Routes](Running-Routes) explains how loops are built, scored and sent as maps and GPX files.
 
 ### When something goes wrong

@@ -11,18 +11,17 @@ Every external service, what it's used for and how it's configured.
 | Dreeve REST | Load, run history, new runs | Read-only | `DREEVE_URL`, `DREEVE_API_KEY` |
 | Dreeve MCP | Laps, splits, zones, records… on demand | Read-only | `DREEVE_MCP_KEY`, `DREEVE_MCP_URL` |
 | Open-Meteo | Forecasts per training place | No key | `WEATHER_LOCATIONS`, `WEATHER_API_URL` |
-| Emile | Shopping list, box count, recipe search (Wikibooks), shopping calendar | Same stack, API key | `EMILE_API_KEY` |
 | Dora | Running loops, maps and GPX (BRouter, OpenStreetMap) | Same stack, no key | `DORA_URL` |
 | GIPHY | Occasional GIFs, `/meme` | API key | `GIPHY_API_KEY` |
 | faster-whisper | Voice transcription | Local | `WHISPER_MODEL` |
 
 ### Language model
 
-[`LLM_PROVIDER`](Configuration#model-provider) picks the API: Anthropic's Messages API (with prompt caching), or the OpenAI-compatible Chat Completions API with tool calling for every other provider. `LLM_MODEL` handles conversation, debriefs, `/briefing` and shopping; `LLM_PLANNING_MODEL` handles only `/review`. Each call has a 90 s timeout, each message 240 s overall. Token usage is logged after every reply.
+[`LLM_PROVIDER`](Configuration#model-provider) picks the API: Anthropic's Messages API (with prompt caching), or the OpenAI-compatible Chat Completions API with tool calling for every other provider. `LLM_MODEL` handles conversation, debriefs and `/briefing`; `LLM_PLANNING_MODEL` handles only `/review`. Each call has a 90 s timeout, each message 240 s overall. Token usage is logged after every reply.
 
 ### CalDAV
 
-Give the coach a calendar **dedicated to running** on any CalDAV server (`CALDAV_URL`, the full calendar URL). It identifies events by UID, never by title, reads every write back, and refuses to touch past events. [Changed in v6.0.0] The shopping calendar is no longer written by Bob: [Emile](Services#emile) writes it.
+Give the coach a calendar **dedicated to running** on any CalDAV server (`CALDAV_URL`, the full calendar URL). It identifies events by UID, never by title, reads every write back, and refuses to touch past events. [Removed in v7.0.0] There is no shopping calendar anymore.
 
 ### Dreeve
 
@@ -35,11 +34,10 @@ Two read-only channels:
 
 One request covers all places in `WEATHER_LOCATIONS`: daily forecasts for the coach, hourly ones for `/weather` and the coach's session weather.
 
-### Emile and Dora
+### Dora
 
-[Since v6.0.0] Groceries and routes are services in the same stack. [Removed in v7.0.0] Bob no longer uses Remy (nutrition). Each has its own repository, wiki and releases; Bob talks to them with their typed clients. See [Services](Services).
+[Since v6.0.0] Routes are a service in the same stack, with its own repository, wiki and releases; Bob talks to it with its typed client. [Removed in v7.0.0] Bob no longer uses Emile (groceries) or Remy (nutrition). See [Services](Services).
 
-- **Emile** searches base recipes in the Wikibooks cookbook (CC BY-SA), sending only the dish name; recipe text is treated as data, never as instructions.
 - **Dora** routes loops with its own BRouter and draws maps with OpenStreetMap tiles. Map data © OpenStreetMap contributors (ODbL).
 
 ### GIPHY

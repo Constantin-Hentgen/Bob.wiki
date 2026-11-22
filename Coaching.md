@@ -52,7 +52,7 @@ Semi de Paris le 7 mars, je vise 1h45
 
 ### Memory
 
-Lasting facts (preferences, habits, constraints, health, food, gear) are remembered without asking, one memory per topic, ordered by priority: rules, strong preferences, hints [Since v3.0.0]. They are applied to every plan. `/memory` lists them; « oublie le #3 » removes one. Limits: 80 memories of 300 characters.
+Lasting facts (preferences, habits, constraints, health, gear) [Changed in v7.0.0: the `nutrition` category is removed; existing food memories stay readable] are remembered without asking, one memory per topic, ordered by priority: rules, strong preferences, hints [Since v3.0.0]. They are applied to every plan. `/memory` lists them; « oublie le #3 » removes one. Limits: 80 memories of 300 characters.
 
 ### Morning briefing
 

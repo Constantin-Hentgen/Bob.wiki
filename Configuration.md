@@ -26,7 +26,6 @@ Environment Variables
 | `HISTORY_MESSAGES` | [Conversation History](#conversation-history) |
 | `COACH_SEED_MEMORY` | [Seed Memory](#seed-memory) |
 | `COACH_TZ` | [Time Zone](#time-zone) |
-| `CALDAV_SHOPPING_URL` | [Shopping Calendar URL](#shopping-calendar-url) |
 | `ANTHROPIC_API_KEY`, `CLAUDE_*`, `RADICALE_*` | [Old Names (deprecated)](#old-names) |
 | `PLANNING_HORIZON_DAYS` | [Planning Horizon](#planning-horizon) |
 | `CALENDAR_CONTEXT_DAYS` | [Calendar Context](#calendar-context) |
@@ -47,9 +46,8 @@ Environment Variables
 | `WEATHER_ALERT_HEAT_C` | [Heat Threshold](#heat-threshold) |
 | `WEATHER_ALERT_GUST_KMH` | [Wind Threshold](#wind-threshold) |
 | `WEATHER_ALERT_FREEZE_C` | [Ice Threshold](#ice-threshold) |
-| `MEAL_BOXES` | [Meal-Prep Boxes](#meal-prep-boxes) |
 | `BRIEFING_TIME`, `WEEKLY_REVIEW_TIME`, `RAIN_ALERT_CHECK_MINUTES`, `RAIN_ALERT_HOURS_AHEAD` | [Removed alert and schedule settings](#removed-alert-and-schedule-settings) |
-| `EAT_SUGGEST_TIMES`, `MEAL_CHECK_TIMES`, `NUTRITION_CHECK_TIME`, `PANTRY_CHECK_TIME`, `NEW_DISH_TIME`, `SHOP_LAST_CALL` | [Removed food settings](#removed-food-settings) |
+| `EAT_SUGGEST_TIMES`, `MEAL_CHECK_TIMES`, `NUTRITION_CHECK_TIME`, `PANTRY_CHECK_TIME`, `NEW_DISH_TIME`, `SHOP_LAST_CALL`, `MEAL_BOXES`, `CALDAV_SHOPPING_URL`, `EMILE_*`, `REMY_*` | [Removed food settings](#removed-food-settings) |
 | `WHISPER_MODEL` | [Voice Model](#voice-model) |
 | `GIPHY_API_KEY` | [GIPHY API Key](#giphy-api-key) |
 | `COACH_PORT` | [Host Port](#host-port) |
@@ -143,7 +141,7 @@ E.g., `CALDAV_URL=https://cloud.example.com/remote.php/dav/calendars/me/running/
 
 **Type:** string. **Default:** none.
 
-CalDAV username, also used for the shopping calendar. Falls back to the old `RADICALE_USER`. E.g., `CALDAV_USER=me`.
+CalDAV username. Falls back to the old `RADICALE_USER`. E.g., `CALDAV_USER=me`.
 
 ### CalDAV Password
 
@@ -151,7 +149,7 @@ CalDAV username, also used for the shopping calendar. Falls back to the old `RAD
 
 **Type:** string. **Default:** none.
 
-CalDAV password (or app password), also used for the shopping calendar. Falls back to the old `RADICALE_PASS`. E.g., `CALDAV_PASS=secret`.
+CalDAV password (or app password). Falls back to the old `RADICALE_PASS`. E.g., `CALDAV_PASS=secret`.
 
 Coach
 -----
@@ -164,7 +162,7 @@ Coach
 
 **Type:** `fr` or `en` (`en-GB`, `English`… are read as `en`). **Default:** `fr`.
 
-Language the coach speaks: his replies, the help and the `/` command menu, buttons, weather forecast and alerts, recaps, route captions, day names and number formats. Voice messages are transcribed in this language, and recipes come from the matching Wikibooks cookbook. An unsupported value falls back to French with an error in the logs. E.g., `BOT_LANGUAGE=en`.
+Language the coach speaks: his replies, the help and the `/` command menu, buttons, weather forecast and alerts, recaps, route captions, day names and number formats. Voice messages are transcribed in this language. An unsupported value falls back to French with an error in the logs. E.g., `BOT_LANGUAGE=en`.
 
 **Note:** The coach's internal instructions stay in French in both languages; the coach answers in your language. See [Known Limitations](Known-Limitations#languages).
 
@@ -174,7 +172,7 @@ Language the coach speaks: his replies, the help and the `/` command menu, butto
 
 **Type:** model ID of the [provider](#model-provider). **Default:** the provider's default model (see the table); required for providers without one.
 
-Model used for everything except `/review`: conversation, voice notes, debriefs, `/briefing`, shopping. Pick a model with tool calling. Falls back to the old `CLAUDE_MODEL`. E.g., `LLM_MODEL=gpt-5-mini` (OpenAI), `LLM_MODEL=anthropic/claude-haiku-5-5` (OpenRouter), `LLM_MODEL=qwen3:14b` (Ollama).
+Model used for everything except `/review`: conversation, voice notes, debriefs, and `/briefing`. Pick a model with tool calling. Falls back to the old `CLAUDE_MODEL`. E.g., `LLM_MODEL=gpt-5-mini` (OpenAI), `LLM_MODEL=anthropic/claude-haiku-5-5` (OpenRouter), `LLM_MODEL=qwen3:14b` (Ollama).
 
 ### Planning Model
 
@@ -218,7 +216,7 @@ Number of chat messages kept as conversation history and sent back to the model.
 
 **Type:** list of `category: text`, separated by `|`. **Default:** empty.
 
-Starting knowledge, read **once** when the state file is first created; afterwards memory is managed in conversation. Categories: `preference`, `habitude`, `contrainte`, `objectif`, `santé`, `nutrition`, `équipement`, `autre` (unknown category → `autre`). E.g., `COACH_SEED_MEMORY=contrainte: Bureau lundi et jeudi | preference: Courir avant 8h`.
+Starting knowledge, read **once** when the state file is first created; afterwards memory is managed in conversation. Categories: `preference`, `habitude`, `contrainte`, `objectif`, `santé`, `équipement`, `autre` (unknown category → `autre`). [Changed in v7.0.0] The `nutrition` category is removed (see [Removed food settings](#removed-food-settings)). E.g., `COACH_SEED_MEMORY=contrainte: Bureau lundi et jeudi | preference: Courir avant 8h`.
 
 ### Time Zone
 
@@ -227,13 +225,6 @@ Starting knowledge, read **once** when the state file is first created; afterwar
 **Type:** IANA time zone. **Default:** `Europe/Paris`.
 
 Time zone for schedules, calendar times without an offset and every displayed time. Falls back to `TZ`. E.g., `COACH_TZ=Europe/Brussels`.
-
-Calendar and Shopping
----------------------
-
-### Shopping Calendar URL
-
-[Removed in v6.0.0] The shopping calendar is registered once in Emile, which keeps the event up to date: see [Services](Services#shopping-calendar). `CALDAV_SHOPPING_URL`, `RADICALE_SHOPPING_URL` and `RADICALE_TASKS_URL` are no longer read.
 
 ### Old Names
 
@@ -437,14 +428,7 @@ Removed settings
 
 [Removed in v7.0.0] Bob no longer tracks meals or the kitchen stock, so these variables are no longer read and can be deleted: `EAT_SUGGEST_TIMES` (meal ideas before meals), `MEAL_CHECK_TIMES` (« tu as mangé quoi ? »), `NUTRITION_CHECK_TIME` (evening nutrition recap), `PANTRY_CHECK_TIME` (« Encore là ? »), `NEW_DISH_TIME` (dish of the week) and `SHOP_LAST_CALL`.
 
-Meals
------
-
-### Meal-Prep Boxes
-
-[Since v3.0.0]
-
-[Removed in v6.0.0] The number of boxes is set in Emile (`emile setup … --boxes 5`, or `PATCH /v1/household`): see [Services](Services). `MEAL_BOXES` is no longer read.
+[Removed in v7.0.0] Bob no longer handles groceries or shopping lists and no longer depends on Emile, so these are no longer read either and can be deleted: `MEAL_BOXES` (number of meal-prep boxes), `CALDAV_SHOPPING_URL` (also its old names `RADICALE_SHOPPING_URL` and `RADICALE_TASKS_URL`), `EMILE_URL`, `EMILE_API_KEY` and `EMILE_SECRET_KEY` (stack variables of Emile). `REMY_API_KEY`, `REMY_URL` and `REMY_ADMIN_KEY` (Remy, removed earlier) can go too. The `nutrition` memory category is removed as well: memories saved under it stay readable and are kept, but the coach no longer creates new ones (an unknown category falls back to `autre`). See [Leaving Emile](Services#leaving-emile).
 
 Extras
 ------
@@ -494,7 +478,7 @@ Directory of the state file and the Whisper model. Fixed to `/data` by `docker-c
 
 **Type:** integer (seconds). **Default:** `8`.
 
-Timeout of outgoing HTTP calls (Dreeve, weather, GIPHY, Emile). E.g., `HTTP_TIMEOUT=15`.
+Timeout of outgoing HTTP calls (Dreeve, weather, GIPHY, Dora). E.g., `HTTP_TIMEOUT=15`.
 
 ### Log Level
 

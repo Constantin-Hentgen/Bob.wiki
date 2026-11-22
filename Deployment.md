@@ -5,7 +5,7 @@ How to run Bob on a server, with plain Docker Compose or as a Portainer stack. F
 
 ### Docker Compose
 
-The repository's [docker-compose.yml](https://github.com/Constantin-Hentgen/Bob/blob/main/docker-compose.yml) defines the `bob` service below, plus the `emile` and `dora` services Bob relies on (see [Services](Services)):
+The repository's [docker-compose.yml](https://github.com/Constantin-Hentgen/Bob/blob/main/docker-compose.yml) defines the `bob` service below, plus the `dora` and `brouter` services Bob relies on (and `dora-segments`, the map data) (see [Services](Services)):
 
 | Item | Value |
 |---|---|
@@ -64,7 +64,7 @@ With plain Docker Compose: `git remote set-url origin https://github.com/Constan
 
 - **Portainer:** open the stack and use *Pull and redeploy*. The image is built from the repository, so there are no images to pull.
 
-The coach's memory lives in the `coach-data` volume and survives redeploys. [Since v6.0.0] The stack also runs Emile and Dora (with BRouter) [Changed in v7.0.0: no more Remy]: first setup and upgrades are on [Services](Services). A new variable added to `.env.example` only takes effect if it is also listed in `docker-compose.yml`; the project's tests check that the two stay in sync.
+The coach's memory lives in the `coach-data` volume and survives redeploys. [Since v6.0.0] The stack also runs Dora (with BRouter) [Changed in v7.0.0: no more Emile nor Remy]: first setup and upgrades are on [Services](Services). A new variable added to `.env.example` only takes effect if it is also listed in `docker-compose.yml`; the project's tests check that the two stay in sync.
 
 ### Backups
 
@@ -77,7 +77,7 @@ All persistent state is in the `coach-data` volume, mounted on `/data`:
 | `/data/whisper` | Whisper model for voice notes, downloaded on first use. |
 | `/data/huggingface` | Hugging Face cache (`HF_HOME`). |
 
-Back up `coach_state.json` and the `emile-data` volume (shopping list; see [Services](Services#backups-and-upgrades)). `dora-segments` is map data, downloaded again if lost; the Whisper model is re-downloaded if missing. This command copies it out of the running container:
+Back up `coach_state.json` (see [Services](Services#backups-and-upgrades)). `dora-segments` is map data, downloaded again if lost; the Whisper model is re-downloaded if missing. This command copies it out of the running container:
 
 ```bash
 docker cp bob:/data/coach_state.json ./coach_state.backup.json
