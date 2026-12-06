@@ -105,7 +105,7 @@ On demand only: runs the [morning briefing](Coaching#morning-briefing) now, incl
 
 [Since v3.0.0]
 
-Two or three running loops at your next session's distance and place (within 7 days), as maps and GPX files. Takes an optional place, distance in km and surface (`route`, `nature`, `mixte`). E.g., `/routes travail 8 nature`. See [Running Routes](Running-Routes).
+Two or three running loops at your next session's distance and place (within 7 days), as maps and GPX files. Takes an optional place, distance in km and surface (`route`, `nature`, `mixte`). E.g., `/routes travail 8 nature`. [Since v8.0.0] `/routes ici` starts from your location, and [sharing a location](Running-Routes#starting-from-where-you-are) proposes loops from it. See [Running Routes](Running-Routes).
 
 ### /newroute
 

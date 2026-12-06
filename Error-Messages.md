@@ -64,7 +64,7 @@ At startup the bot prints what is enabled (`[CONFIG] …`) and checks each servi
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| « Il me faut tes lieux (WEATHER_LOCATIONS…) » on `/routes` | No places configured | Set `WEATHER_LOCATIONS` |
+| « Je pars d'où ? Envoie-moi ta position » on `/routes` | No start point: no places configured, or your shared location is older than 2 h | Tap the button, name a place, or set `WEATHER_LOCATIONS` |
 | « J'ai pas réussi à tracer de boucle là » | Dora or its BRouter down (first start: tiles still downloading), or no route found | Check `/health` and `docker logs dora`; retry, or try another distance |
 | `[DORA] …` at startup | Wrong key (`Unauthorized`) or service not started | Check the key; see [Services](Services) |
 | « Pour les mèmes, il me faut une clé GIPHY » | `GIPHY_API_KEY` empty | Add a free key |

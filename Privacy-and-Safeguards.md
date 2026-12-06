@@ -7,6 +7,7 @@ Bob is self-hosted and single-user. This page lists what stays on your server, w
 
 - The state file (`coach_state.json` in the `coach-data` volume): memory, goals, chat history (last `HISTORY_MESSAGES` messages). [Removed in v7.0.0] Bob no longer handles food: older shopping lists and meal logs stay in the `emile-data` and `remy-data` volumes until you delete them, and old food keys stay in the state file, unused.
 - Voice recordings: transcribed locally, never sent anywhere.
+- [Since v8.0.0] A location you share: only the last one, in memory, used for 2 hours; never written to disk or logged. Its coordinates go to your Dora to trace loops.
 - Your secrets: only in your environment (`.env` or stack variables). `.env` is excluded from Git (`.gitignore`) and from the Docker image (`.dockerignore`).
 
 ### What is sent, and where
@@ -17,7 +18,7 @@ Bob is self-hosted and single-user. This page lists what stays on your server, w
 | Your CalDAV server | Training sessions | When the coach plans |
 | Your Dreeve instance | Read requests only | Every reply, new-run checks |
 | Open-Meteo | Coordinates of your training places | Forecasts |
-| tile.openstreetmap.org (by Dora) | Map area of a loop | `/routes`, `/newroute` |
+| tile.openstreetmap.org (by Dora) | Map area of a loop (including around a shared location) | `/routes`, `/newroute` |
 | nominatim.openstreetmap.org (by Dora) | A place typed in free text, or a session location that isn't one of your places | `/routes`, `/newroute` |
 | GIPHY | Nothing for catalogue memes (the GIF is fetched by Telegram); a meme name in English otherwise | GIFs, `/meme` |
 

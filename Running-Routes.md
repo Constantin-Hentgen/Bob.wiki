@@ -3,7 +3,7 @@ Running Routes
 
 [Since v3.0.0]
 
-`/routes` and `/newroute` find running loops that start and end at one of your training places, and send them as maps and GPX files to look at before running. [Changed in v6.0.0] The loops are traced by [Dora](Services), which runs in the same stack with its own BRouter: Bob picks the place, distance and surface, and sends Dora's maps, captions and GPX files.
+`/routes` and `/newroute` find running loops that start and end at one of your training places, at a free-text place or [Since v8.0.0] where you are, and send them as maps and GPX files to look at before running. [Changed in v6.0.0] The loops are traced by [Dora](Services), which runs in the same stack with its own BRouter: Bob picks the place, distance and surface, and sends Dora's maps, captions and GPX files.
 
 ### Place, distance and surface
 
@@ -33,7 +33,22 @@ A running session is an event with 🏃 or a distance in its title. [Since v3.3.
 
 [Since v3.1.0] `/newroute` asks for what is still missing with buttons: the surface (🛣️ Route / 🌲 Nature / 🔀 Mixte), then the distance (5 to 15 km). `/routes` doesn't ask: without a session, it uses the first place, 6 km and mixed.
 
-**Note:** A free-text place is geocoded by Dora (with [Nominatim](https://nominatim.openstreetmap.org)), preferring results near your first place. If nothing matches, the coach says so; add the city to the name.
+**Note:** A free-text place is geocoded by Dora (with [Nominatim](https://nominatim.openstreetmap.org)), preferring results near your recently shared location [Since v8.0.0], otherwise your first place. If nothing matches, the coach says so; add the city to the name.
+
+### Starting from where you are
+
+[Since v8.0.0] Share your location in Telegram (📎 → Location) and the coach proposes three loops from that point. The distance comes from your next session; the surface, and a missing distance, are asked with buttons. With a live location, the latest position is used; its updates don't trigger new proposals.
+
+A shared location is then also used by `/routes` and `/newroute` for **2 hours**. The start point is, in this order:
+
+1. the place given in the command;
+2. your location, shared less than 2 hours ago;
+3. the next session's location;
+4. your first training place.
+
+A bot can't read your position by itself. `/routes ici` (or `/newroute here`), or having no start point at all, shows a « 📍 Envoyer ma position » button; the request resumes when the position arrives within 15 minutes. This works without `WEATHER_LOCATIONS`.
+
+The coach names the start it used (« depuis ta position », with its age after 5 minutes). A forwarded location counts as yours. The position is kept in memory only: never written to disk, remembered or logged, and lost when Bob restarts.
 
 ### How loops are built
 
